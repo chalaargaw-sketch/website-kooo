@@ -11,68 +11,21 @@
     .box { background: #fff; padding: 15px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 20px; font-size: 13px; }
     .box table { font-size: 12px; }
     #mainApp { width: 100%; max-width: 1440px; margin: 0 auto; }
-    .header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #00b050;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .header-bar h3 {
-      margin: 0;
-      padding-left: 12px;
-      border-left: 5px solid #00b050;
-      color: #006622;
-      font-size: clamp(20px, 3vw, 26px);
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    .header-credit {
-      font-size: 11px;
-      color: #444;
-      background: #e9ecef;
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid #ced4da;
-    }
-    .user-badge {
-      font-size: 12px;
-      font-weight: bold;
-      color: #006622;
-      background: #e8f5e9;
-      padding: 4px 10px;
-      border-radius: 4px;
-      border: 1px solid #00b050;
-    }
+    .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #00b050; padding-bottom: 6px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .header-bar h3 { margin: 0; padding-left: 12px; border-left: 5px solid #00b050; color: #006622; font-size: clamp(20px, 3vw, 26px); font-weight: 700; }
+    .header-credit { font-size: 11px; color: #444; background: #e9ecef; padding: 4px 8px; border-radius: 4px; border: 1px solid #ced4da; }
+    .user-badge { font-size: 12px; font-weight: bold; color: #006622; background: #e8f5e9; padding: 4px 10px; border-radius: 4px; border: 1px solid #00b050; }
     h3.sub-title { margin-top: 0; color: #006622; border-bottom: 2px solid #00b050; padding-bottom: 5px; }
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .field { display: flex; flex-direction: column; min-width: 0; }
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .toolbar { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .search-field { flex: 1; min-width: 220px; max-width: 420px; margin: 0; }
     .tool-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-tool {
-      padding: 8px 14px;
-      border: 1px solid #333;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 13px;
-      color: #fff;
-    }
-    .btn-excel { background: #107c41; border-color: #0b5a2f; }
-    .btn-print { background: #0d6efd; border-color: #0a58ca; }
-    .btn-share { background: #198754; border-color: #146c43; }
-    .btn-refresh { background: #6c757d; border-color: #565e64; }
+    .btn-tool { padding: 8px 14px; border: 1px solid #333; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px; color: #fff; }
+    .btn-excel { background: #107c41; }
+    .btn-print { background: #0d6efd; }
+    .btn-share { background: #198754; }
+    .btn-refresh { background: #6c757d; }
     label { font-weight: bold; font-size: 13px; margin-bottom: 4px; }
     input, select { width: 100%; padding: 8px; border: 1px solid #666; border-radius: 4px; font-size: 14px; }
     .form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -93,130 +46,44 @@
     .center { text-align: center; }
     .total { background: #e8f5e9; font-weight: bold; font-size: 15px; }
     .table-wrap, #cuunfaaBox { overflow-x: auto; }
-    .table-wrap {
-      max-height: 225px;
-      overflow-y: auto;
-      border: 1px solid #000;
-      margin-bottom: 20px;
-    }
+    .table-wrap { max-height: 225px; overflow-y: auto; border: 1px solid #000; margin-bottom: 20px; }
     .table-wrap > table { min-width: 700px; margin-bottom: 0; }
     .table-wrap thead th { position: sticky; top: 0; z-index: 2; }
     .table-wrap tfoot td { position: sticky; bottom: 0; z-index: 2; background: #e8f5e9; }
     #cuunfaaBox table { min-width: 420px; }
     #lockScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      place-items: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px;
       background-color: #7b2cbf;
-      background-image:
-        linear-gradient(rgba(15, 5, 12, 0.25), rgba(15, 5, 12, 0.35)),
+      background-image: linear-gradient(rgba(15, 5, 12, 0.25), rgba(15, 5, 12, 0.35)),
         url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1280 720'%3E%3Cdefs%3E%3ClinearGradient id='wall' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7b2d9'/%3E%3Cstop offset='65%25' stop-color='%23d65a9a'/%3E%3Cstop offset='100%25' stop-color='%238c1d58'/%3E%3C/linearGradient%3E%3ClinearGradient id='floor' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23c42b7c'/%3E%3Cstop offset='100%25' stop-color='%234a082b'/%3E%3C/linearGradient%3E%3ClinearGradient id='pinkCar' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3a6c8'/%3E%3Cstop offset='50%25' stop-color='%23c96b9b'/%3E%3Cstop offset='100%25' stop-color='%236e284c'/%3E%3C/linearGradient%3E%3ClinearGradient id='blueCar' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2372a1b8'/%3E%3Cstop offset='100%25' stop-color='%23294c60'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='480' fill='url(%23wall)'/%3E%3Crect y='480' width='1280' height='240' fill='url(%23floor)'/%3E%3Cpath d='M-40 330 L180 345 Q240 355 255 410 L255 460 L-40 460 Z' fill='url(%23blueCar)'/%3E%3Cpath d='M-40 295 L80 295 L155 342 L-40 340 Z' fill='%231a2630'/%3E%3Cellipse cx='40' cy='460' rx='42' ry='62' fill='%23111' stroke='%23999' stroke-width='5'/%3E%3Cellipse cx='680' cy='565' rx='520' ry='28' fill='%231a020e' opacity='0.75'/%3E%3Cpath d='M160 415 Q175 375 235 370 L660 355 Q820 295 1040 295 L1280 300 L1280 535 L165 535 Z' fill='url(%23pinkCar)' stroke='%23ffd6ea' stroke-width='2'/%3E%3Cpath d='M685 355 Q830 305 1035 305 L1280 310 L1280 365 L685 365 Z' fill='%231c1218'/%3E%3Crect x='172' y='415' width='155' height='95' rx='6' fill='%23b55888' stroke='%23e89ac2' stroke-width='2'/%3E%3Cline x1='172' y1='432' x2='327' y2='432' stroke='%238c3963' stroke-width='2'/%3E%3Cline x1='172' y1='448' x2='327' y2='448' stroke='%238c3963' stroke-width='2'/%3E%3Cline x1='172' y1='464' x2='327' y2='464' stroke='%238c3963' stroke-width='2'/%3E%3Cline x1='172' y1='480' x2='327' y2='480' stroke='%238c3963' stroke-width='2'/%3E%3Crect x='335' y='412' width='140' height='8' fill='%23ffffff'/%3E%3Crect x='345' y='495' width='125' height='6' fill='%23ffffff'/%3E%3Cpath d='M150 532 L345 532 L365 505 L445 505 L465 532 L1280 532' fill='none' stroke='%23f5e6c8' stroke-width='5'/%3E%3Ccircle cx='660' cy='505' r='82' fill='%23121212' stroke='%23444' stroke-width='6'/%3E%3Ccircle cx='660' cy='505' r='58' fill='%23222' stroke='%23ddd' stroke-width='4'/%3E%3Cpath d='M660 447 L676 505 L660 563 L644 505 Z M602 505 L660 489 L718 505 L660 521 Z' fill='%23e6e6e6'/%3E%3Ccircle cx='660' cy='505' r='16' fill='%23111' stroke='%23ccc' stroke-width='3'/%3E%3C/svg%3E");
-      background-size: cover;
-      background-position: center;
+      background-size: cover; background-position: center;
     }
     #lockScreen.hidden { display: none !important; }
-    #lockCard {
-      width: min(370px, 100%);
-      box-sizing: border-box;
-      padding: 24px;
-      border: 2px solid #00b050;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-      text-align: center;
-    }
+    #lockCard { width: min(370px, 100%); padding: 24px; border: 2px solid #00b050; border-radius: 12px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); text-align: center; }
     #lockCard h3 { margin-top: 0; margin-bottom: 4px; color: #006622; }
     .lock-field { text-align: left; margin: 10px 0; }
     .lock-field label { display: block; font-size: 12px; color: #004d1a; margin-bottom: 4px; }
-    #lockUser, #lockPassword { width: 100%; box-sizing: border-box; }
     #lockError { min-height: 18px; color: #dc3545; font-size: 13px; margin: 8px 0; font-weight: bold; }
-    #lockError.blocked-box {
-      background: #dc3545;
-      color: #fff;
-      padding: 10px;
-      border-radius: 6px;
-      border: 2px solid #7a000d;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-    .password-actions {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .password-actions button {
-      border: 0;
-      background: transparent;
-      color: #006622;
-      cursor: pointer;
-      font-size: 13px;
-      text-decoration: underline;
-    }
+    #lockError.blocked-box { background: #dc3545; color: #fff; padding: 10px; border-radius: 6px; border: 2px solid #7a000d; font-size: 13px; line-height: 1.4; }
+    .password-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    .password-actions button { border: 0; background: transparent; color: #006622; cursor: pointer; font-size: 13px; text-decoration: underline; }
     .auth-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn-logout {
-      background: #dc3545;
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    #printModal {
-      position: fixed;
-      inset: 0;
-      z-index: 9998;
-      display: none;
-      place-items: center;
-      background: rgba(0, 0, 0, 0.6);
-      padding: 16px;
-    }
+    .btn-logout { background: #dc3545; color: #fff; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+    #printModal { position: fixed; inset: 0; z-index: 9998; display: none; place-items: center; background: rgba(0, 0, 0, 0.6); padding: 16px; }
     #printModal.show { display: grid; }
-    .print-modal-card {
-      background: #fff;
-      border: 2px solid #00b050;
-      border-radius: 10px;
-      padding: 20px;
-      width: min(380px, 100%);
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    }
+    .print-modal-card { background: #fff; border: 2px solid #00b050; border-radius: 10px; padding: 20px; width: min(380px, 100%); text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
     .print-modal-card h4 { margin-top: 0; color: #006622; font-size: 18px; }
-    .print-choice-btn {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #000;
-      border-radius: 5px;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    .print-choice-btn { display: block; width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #000; border-radius: 5px; font-weight: bold; font-size: 14px; cursor: pointer; }
     .btn-print-main { background: #0d6efd; color: #fff; }
     .btn-print-summary { background: #00b050; color: #000; }
     .btn-print-close { background: #6c757d; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-top: 6px; }
-
-    @media (max-width: 1100px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) {
-      body { padding: 8px; }
-      .box { padding: 12px; margin-bottom: 12px; }
-      .header-bar { align-items: flex-start; }
-      .header-bar h3 { font-size: 20px; }
+      body { padding: 8px; } .box { padding: 12px; margin-bottom: 12px; }
+      .header-bar { align-items: flex-start; } .header-bar h3 { font-size: 20px; }
       .header-bar > div { width: 100%; justify-content: space-between; }
       .header-credit { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-      .grid { grid-template-columns: 1fr; gap: 8px; }
-      .btn-add, .btn-cancel { width: 100%; }
-      th, td { padding: 6px; }
-      #lockCard { padding: 18px; }
-      .password-actions { flex-wrap: wrap; justify-content: center; }
+      .grid { grid-template-columns: 1fr; gap: 8px; } .btn-add, .btn-cancel { width: 100%; }
     }
     @media print {
       body { background: #fff; padding: 0; }
@@ -406,7 +273,7 @@
 
     const firebaseConfig = {
       apiKey: "AIzaSyAQJYtbIyFFWDb0cgygujagc_zTBWeI_aE",
-      authDomain: "website-kooo.firebaseapp.com",
+      authDomain: "://firebaseapp.com",
       projectId: "website-kooo",
       storageBucket: "website-kooo.firebasestorage.app",
       messagingSenderId: "455411707160",
@@ -451,21 +318,9 @@
     var btnCancelEdit = document.getElementById("btnCancelEdit");
     var printModal = document.getElementById("printModal");
 
-    document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
-    document.addEventListener("keydown", function(e) {
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C" || e.key === "i" || e.key === "j" || e.key === "c")) ||
-        (e.ctrlKey && (e.key === "u" || e.key === "U" || e.key === "s" || e.key === "S"))
-      ) {
-        e.preventDefault();
-      }
-    });
-
     function argadhuMaqaaTorbeeHarraa() {
       var guyyootaTorbee = ["Dilbata", "Wixata", "Kibxata", "Roobii", "Kamisa", "Jimaata", "Sanbata"];
-      var d = new Date();
-      return guyyootaTorbee[d.getDay()];
+      return guyyootaTorbee[new Date().getDay()];
     }
 
     async function saveCloudState() {
@@ -474,50 +329,44 @@
         await setDoc(stateDocRef, cloudState, { merge: true });
       } catch (e) {
         console.error("Firebase save error:", e);
-        alert("Rakkoo intarneetii ykn Firebase Firestore irraa kan ka'e daataan online hin olkaa'amne!");
+        alert("Rakkoo Firebase Firestore: Rules keessaa 'allow read, write: if true;' ta'uu mirkaneessi!");
       }
     }
 
     async function loadCloudStateOnce() {
       try {
-        const snap = await getDoc(stateDocRef);
-        if (snap.exists()) {
-          const data = snap.data();
-          cloudState = Object.assign(cloudState, data);
+        const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 4000));
+        const snap = await Promise.race([getDoc(stateDocRef), timeout]);
+        if (snap && snap.exists()) {
+          cloudState = Object.assign(cloudState, snap.data());
           list = Array.isArray(cloudState.list) ? cloudState.list : [];
         } else {
           await saveCloudState();
         }
       } catch (e) {
-        console.error("Firebase load error:", e);
+        console.warn("Offline ykn Firestore Rules cufamaadha:", e);
       }
     }
 
     onSnapshot(stateDocRef, (snap) => {
       if (snap.exists()) {
-        const data = snap.data();
-        cloudState = Object.assign(cloudState, data);
+        cloudState = Object.assign(cloudState, snap.data());
         list = Array.isArray(cloudState.list) ? cloudState.list : [];
-        if (currentRole) {
-          agarsiisi();
-        }
+        if (currentRole) agarsiisi();
       }
-    }, (error) => {
-      console.error("Snapshot error:", error);
     });
+
     async function hashPassword(text) {
       var data = new TextEncoder().encode("amboo_salt_2026_" + text);
       var hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      var hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
     async function checkPassword(role, inputPass) {
       var defaultPass = role === "superadmin" ? DEFAULT_ADMIN_PASS : DEFAULT_STAFF_PASS;
       var savedHash = role === "superadmin" ? cloudState.superadminHash : cloudState.hojjetaaHash;
       if (!savedHash) return inputPass === defaultPass;
-      var inputHash = await hashPassword(inputPass);
-      return inputHash === savedHash;
+      return (await hashPassword(inputPass)) === savedHash;
     }
 
     function maqaaFayyadamaa(role) {
@@ -547,32 +396,11 @@
       var torbee = argadhuMaqaaTorbeeHarraa();
       var recorderName = maqaaFayyadamaa(currentRole);
 
-      if (!guyyaa || !raawwii || !gabatee) {
-        alert("Maaloo Guyyaa, Raawwii fi Gabatee guuti!");
-        return;
-      }
-      if (!Number.isFinite(qarshii) || qarshii < 0) {
-        alert("Maaloo qarshii sirrii galchi!");
-        return;
-      }
+      if (!guyyaa || !raawwii || !gabatee) { alert("Maaloo Guyyaa, Raawwii fi Gabatee guuti!"); return; }
+      if (!Number.isFinite(qarshii) || qarshii < 0) { alert("Maaloo qarshii sirrii galchi!"); return; }
 
       if (editingId !== null) {
-        list = list.map(function(item) {
-          if (item.id === editingId) {
-            return {
-              id: item.id,
-              guyyaa: guyyaa,
-              raawwii: raawwii,
-              gabatee: gabatee,
-              qarshii: qarshii,
-              torbee: item.torbee || torbee,
-              recordedBy: item.recordedBy || recorderName,
-              deleteRequested: item.deleteRequested || false,
-              deleteReason: item.deleteReason || ""
-            };
-          }
-          return item;
-        });
+        list = list.map(item => item.id === editingId ? Object.assign({}, item, { guyyaa, raawwii, gabatee, qarshii }) : item);
         await saveCloudState();
         qulqulleessiForm();
         agarsiisi();
@@ -580,18 +408,7 @@
         return;
       }
 
-      list.push({
-        id: Date.now(),
-        guyyaa: guyyaa,
-        raawwii: raawwii,
-        gabatee: gabatee,
-        qarshii: qarshii,
-        torbee: torbee,
-        recordedBy: recorderName,
-        deleteRequested: false,
-        deleteReason: ""
-      });
-
+      list.push({ id: Date.now(), guyyaa, raawwii, gabatee, qarshii, torbee, recordedBy: recorderName, deleteRequested: false, deleteReason: "" });
       await saveCloudState();
       qulqulleessiForm();
       agarsiisi();
@@ -599,7 +416,7 @@
     }
 
     function gulaali(id) {
-      var target = list.find(function(item) { return item.id === id; });
+      var target = list.find(item => item.id === id);
       if (!target) return;
       editingId = id;
       document.getElementById("guyyaa").value = target.guyyaa || "";
@@ -614,38 +431,21 @@
     async function gaafadhuHaquu(id) {
       var reason = prompt("Sababa sarara kana haquu barbaaddeef barreessi (gara Super Admin Eng. Chala ergama):");
       if (reason === null) return;
-      reason = reason.trim() || "Sababni hin barreeffamne";
-
-      list = list.map(function(item) {
-        if (item.id === id) {
-          item.deleteRequested = true;
-          item.deleteReason = reason;
-        }
-        return item;
-      });
+      list = list.map(item => item.id === id ? Object.assign({}, item, { deleteRequested: true, deleteReason: reason.trim() || "Sababni hin barreeffamne" }) : item);
       await saveCloudState();
       agarsiisi();
       alert("Gaaffiin haquu gara Eng. Chala ergameera!");
     }
 
     async function haqiAdmin(id, skipPrompt) {
-      if (currentRole !== "superadmin") {
-        alert("Sarara haquu kan danda'u Eng. Chala qofa!");
-        return;
-      }
-
+      if (currentRole !== "superadmin") { alert("Sarara haquu kan danda'u Eng. Chala qofa!"); return; }
       if (!skipPrompt) {
         var password = prompt("Haqsuuf password Eng. Chala galchi:");
         if (password === null) return;
-        var isValid = await checkPassword("superadmin", password);
-        if (!isValid) {
-          alert("Password Eng. Chala dogoggoraa dha!");
-          return;
-        }
+        if (!(await checkPassword("superadmin", password))) { alert("Password Eng. Chala dogoggoraa dha!"); return; }
       }
-
       if (confirm("Dhuguma sarara kana haquu barbaaddaa?")) {
-        list = list.filter(function(item) { return item.id !== id; });
+        list = list.filter(item => item.id !== id);
         if (editingId === id) qulqulleessiForm();
         await saveCloudState();
         agarsiisi();
@@ -654,13 +454,7 @@
 
     async function kuffisiHaquu(id) {
       if (currentRole !== "superadmin") return;
-      list = list.map(function(item) {
-        if (item.id === id) {
-          item.deleteRequested = false;
-          item.deleteReason = "";
-        }
-        return item;
-      });
+      list = list.map(item => item.id === id ? Object.assign({}, item, { deleteRequested: false, deleteReason: "" }) : item);
       await saveCloudState();
       agarsiisi();
     }
@@ -674,132 +468,74 @@
       var waliiGalaa = 0;
       var summary = {};
       var searchTerm = document.getElementById("searchGabatee").value.trim().toLowerCase();
-      var filteredList = list.filter(function(item) {
-        return String(item.gabatee || "").toLowerCase().includes(searchTerm);
-      });
+      var filteredList = list.filter(item => String(item.gabatee || "").toLowerCase().includes(searchTerm));
 
-      var hasPassReq = Boolean(cloudState.passResetReq);
-      var isBlocked = Boolean(cloudState.accountBlocked);
-
-      if (currentRole === "superadmin" && (hasPassReq || isBlocked)) {
+      if (currentRole === "superadmin" && (cloudState.passResetReq || cloudState.accountBlocked)) {
         passResetBox.style.display = "block";
-        passResetMessage.textContent = isBlocked
+        passResetMessage.textContent = cloudState.accountBlocked
           ? "Accountiin si'a 3 ol dogoggoraan waan yaalameef cufameera (Blocked). Banuuf fi password Eng. Humnesa gara 01 deebisuuf 'Hayyami' tuqi."
           : "Eng. Humnesa password isaa waan irraanfateef akka deebisamuuf gaafateera.";
       } else {
         passResetBox.style.display = "none";
       }
 
-      var pendingItems = list.filter(function(item) { return item.deleteRequested; });
+      var pendingItems = list.filter(item => item.deleteRequested);
       if (currentRole === "superadmin" && pendingItems.length > 0) {
         pendingBox.style.display = "block";
         pendingBody.innerHTML = "";
-        pendingItems.forEach(function(item, idx) {
+        pendingItems.forEach((item, idx) => {
           var tr = document.createElement("tr");
-          tr.innerHTML =
-            "<td class=\"center\">" + (idx + 1) + "</td>" +
-            "<td>" + escapeHtml(item.guyyaa) + "</td>" +
-            "<td>" + escapeHtml(item.raawwii) + "</td>" +
-            "<td>" + escapeHtml(item.gabatee) + "</td>" +
-            "<td class=\"right\">" + (Number(item.qarshii) || 0).toLocaleString() + "</td>" +
-            "<td>" + escapeHtml(item.recordedBy || "Eng. Chala") + "</td>" +
-            "<td>" + escapeHtml(item.deleteReason || "Gaaffii haquu") + "</td>" +
-            "<td class=\"center\">" +
-              "<button type=\"button\" class=\"btn-del btn-approve-del\" data-id=\"" + item.id + "\">Hayyami &amp; Haqi</button>" +
-              "<button type=\"button\" class=\"btn-reject btn-reject-del\" data-id=\"" + item.id + "\">Dhiisi</button>" +
-            "</td>";
+          tr.innerHTML = `<td class="center">${idx + 1}</td><td>${escapeHtml(item.guyyaa)}</td><td>${escapeHtml(item.raawwii)}</td><td>${escapeHtml(item.gabatee)}</td><td class="right">${(Number(item.qarshii)||0).toLocaleString()}</td><td>${escapeHtml(item.recordedBy||"Eng. Chala")}</td><td>${escapeHtml(item.deleteReason||"Gaaffii haquu")}</td><td class="center"><button type="button" class="btn-del btn-approve-del" data-id="${item.id}">Hayyami &amp; Haqi</button><button type="button" class="btn-reject btn-reject-del" data-id="${item.id}">Dhiisi</button></td>`;
           pendingBody.appendChild(tr);
         });
-
-        pendingBody.querySelectorAll(".btn-approve-del").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            haqiAdmin(Number(btn.dataset.id), true);
-          });
-        });
-        pendingBody.querySelectorAll(".btn-reject-del").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            kuffisiHaquu(Number(btn.dataset.id));
-          });
-        });
+        pendingBody.querySelectorAll(".btn-approve-del").forEach(btn => btn.addEventListener("click", () => haqiAdmin(Number(btn.dataset.id), true)));
+        pendingBody.querySelectorAll(".btn-reject-del").forEach(btn => btn.addEventListener("click", () => kuffisiHaquu(Number(btn.dataset.id))));
       } else {
         pendingBox.style.display = "none";
       }
 
       body1.innerHTML = "";
-      filteredList.forEach(function(item, index) {
+      filteredList.forEach((item, index) => {
         var qarshii = Number(item.qarshii) || 0;
         waliiGalaa += qarshii;
         if (!summary[item.raawwii]) summary[item.raawwii] = { count: 0, money: 0 };
         summary[item.raawwii].count++;
         summary[item.raawwii].money += qarshii;
 
-        var actionCell = "<button type=\"button\" class=\"btn-edit\" data-id=\"" + item.id + "\">Edit</button>";
+        var actionCell = `<button type="button" class="btn-edit" data-id="${item.id}">Edit</button>`;
         if (currentRole === "superadmin") {
-          actionCell += "<button type=\"button\" class=\"btn-del\" data-id=\"" + item.id + "\">Haquu</button>";
+          actionCell += `<button type="button" class="btn-del" data-id="${item.id}">Haquu</button>`;
         } else {
-          if (item.deleteRequested) {
-            actionCell += "<span class=\"pending-badge\">Haquuf ergameera</span>";
-          } else {
-            actionCell += "<button type=\"button\" class=\"btn-req\" data-id=\"" + item.id + "\">Haquuf Ergi</button>";
-          }
+          actionCell += item.deleteRequested ? `<span class="pending-badge">Haquuf ergameera</span>` : `<button type="button" class="btn-req" data-id="${item.id}">Haquuf Ergi</button>`;
         }
 
         var row = document.createElement("tr");
-        row.innerHTML =
-          "<td class=\"center\">" + (index + 1) + "</td>" +
-          "<td>" + escapeHtml(item.guyyaa) + "</td>" +
-          "<td>" + escapeHtml(item.raawwii) + "</td>" +
-          "<td>" + escapeHtml(item.gabatee) + "</td>" +
-          "<td class=\"right\">" + qarshii.toLocaleString() + "</td>" +
-          "<td>" + escapeHtml(item.torbee) + "</td>" +
-          "<td><strong>" + escapeHtml(item.recordedBy || "Eng. Chala") + "</strong></td>" +
-          "<td class=\"center no-print\">" + actionCell + "</td>";
+        row.innerHTML = `<td class="center">${index + 1}</td><td>${escapeHtml(item.guyyaa)}</td><td>${escapeHtml(item.raawwii)}</td><td>${escapeHtml(item.gabatee)}</td><td class="right">${qarshii.toLocaleString()}</td><td>${escapeHtml(item.torbee)}</td><td><strong>${escapeHtml(item.recordedBy||"Eng. Chala")}</strong></td><td class="center no-print">${actionCell}</td>`;
         body1.appendChild(row);
       });
 
-      body1.querySelectorAll(".btn-edit").forEach(function(button) {
-        button.addEventListener("click", function() {
-          gulaali(Number(button.dataset.id));
-        });
-      });
-      body1.querySelectorAll(".btn-del").forEach(function(button) {
-        button.addEventListener("click", function() {
-          haqiAdmin(Number(button.dataset.id), false);
-        });
-      });
-      body1.querySelectorAll(".btn-req").forEach(function(button) {
-        button.addEventListener("click", function() {
-          gaafadhuHaquu(Number(button.dataset.id));
-        });
-      });
+      body1.querySelectorAll(".btn-edit").forEach(btn => btn.addEventListener("click", () => gulaali(Number(btn.dataset.id))));
+      body1.querySelectorAll(".btn-del").forEach(btn => btn.addEventListener("click", () => haqiAdmin(Number(btn.dataset.id), false)));
+      body1.querySelectorAll(".btn-req").forEach(btn => btn.addEventListener("click", () => gaafadhuHaquu(Number(btn.dataset.id))));
 
       body2.innerHTML = "";
-      var summaryCount = 0;
-      var summaryMoney = 0;
-      var number = 1;
-      Object.keys(summary).forEach(function(name) {
+      var summaryCount = 0, summaryMoney = 0, number = 1;
+      Object.keys(summary).forEach(name => {
         summaryCount += summary[name].count;
         summaryMoney += summary[name].money;
         var row = document.createElement("tr");
-        row.innerHTML =
-          "<td class=\"center\">" + number++ + "</td>" +
-          "<td>" + escapeHtml(name) + "</td>" +
-          "<td class=\"center\">" + summary[name].count + "</td>" +
-          "<td class=\"right\">" + summary[name].money.toLocaleString() + "</td>";
+        row.innerHTML = `<td class="center">${number++}</td><td>${escapeHtml(name)}</td><td class="center">${summary[name].count}</td><td class="right">${summary[name].money.toLocaleString()}</td>`;
         body2.appendChild(row);
       });
 
       document.getElementById("waliiGalaa").textContent = waliiGalaa.toLocaleString();
       document.getElementById("cuunfaaCount").textContent = summaryCount;
       document.getElementById("cuunfaaMoney").textContent = summaryMoney.toLocaleString();
-     function addaBaasiUser(userText) {
+    }
+    function addaBaasiUser(userText) {
       var u = String(userText || "").trim().toLowerCase();
-      if (u === "eng. chala" || u === "eng.chala" || u === "chala" || u === "super admin" || u === "superadmin" || u === "admin") {
-        return "superadmin";
-      }
-      if (u === "eng. humnesa" || u === "eng.humnesa" || u === "humnesa" || u === "01" || u === "hojjetaa") {
-        return "hojjetaa";
-      }
+      if (["eng. chala", "eng.chala", "chala", "super admin", "superadmin", "admin"].includes(u)) return "superadmin";
+      if (["eng. humnesa", "eng.humnesa", "humnesa", "01", "hojjetaa"].includes(u)) return "hojjetaa";
       return null;
     }
 
@@ -817,10 +553,7 @@
     function cufiYerooDubbisa() {
       haqiErrorStyle();
       lockPassword.value = "";
-      if (currentRole) {
-        lockUser.value = maqaaFayyadamaa(currentRole);
-        lockUser.disabled = true;
-      }
+      if (currentRole) { lockUser.value = maqaaFayyadamaa(currentRole); lockUser.disabled = true; }
       lockTitle.textContent = "CA System";
       lockDescription.textContent = "Itti fufuuf Password galchi.";
       lockButton.textContent = "Bani";
@@ -834,22 +567,18 @@
       try { sessionStorage.removeItem(LOGIN_SESSION_KEY); } catch (e) {}
       mainApp.style.display = "none";
       haqiErrorStyle();
-      lockUser.value = "";
-      lockUser.disabled = false;
-      lockPassword.value = "";
+      lockUser.value = ""; lockUser.disabled = false; lockPassword.value = "";
       lockTitle.textContent = "CA System";
       lockDescription.textContent = "User fi Password galchuun seeni.";
       lockButton.textContent = "Seeni (Login)";
       lockScreen.classList.remove("hidden");
-
       if (cloudState.accountBlocked) mulisiBlockedMessage();
       lockUser.focus();
     }
 
     function logout() {
       if (!confirm("Dhugumaan logout gochuu barbaaddaa?")) return;
-      qulqulleessiForm();
-      loginScreen();
+      qulqulleessiForm(); loginScreen();
     }
 
     function deebisiTimer() {
@@ -859,282 +588,121 @@
     }
 
     async function baniFuula() {
-      await loadCloudStateOnce();
-      var role = addaBaasiUser(lockUser.value);
-      if (!role) {
-        if (lockPassword.value === DEFAULT_STAFF_PASS) role = "hojjetaa";
-        else if (lockPassword.value === DEFAULT_ADMIN_PASS) role = "superadmin";
-      }
-
-      if (!role) {
-        haqiErrorStyle();
-        lockError.textContent = "User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!";
-        lockUser.focus();
-        return;
-      }
-
-      var isBlocked = Boolean(cloudState.accountBlocked);
-
-      if (isBlocked && role !== "superadmin") {
-        mulisiBlockedMessage();
-        return;
-      }
-
-      var isValid = await checkPassword(role, lockPassword.value);
-
-      if (isValid) {
-        failedAttempts = 0;
-        if (role === "superadmin" && isBlocked) {
-          cloudState.accountBlocked = false;
-          await saveCloudState();
+      lockButton.disabled = true;
+      lockButton.textContent = "Eegi...";
+      try {
+        await loadCloudStateOnce();
+        var role = addaBaasiUser(lockUser.value);
+        if (!role) {
+          if (lockPassword.value === DEFAULT_STAFF_PASS) role = "hojjetaa";
+          else if (lockPassword.value === DEFAULT_ADMIN_PASS) role = "superadmin";
         }
-        currentRole = role;
-        lockPassword.value = "";
-        haqiErrorStyle();
-        lockUser.disabled = false;
-        lockScreen.classList.add("hidden");
-        currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
-        mainApp.style.display = "block";
-        try { sessionStorage.setItem(LOGIN_SESSION_KEY, currentRole); } catch (e) {}
-        agarsiisi();
-        deebisiTimer();
-      } else {
-        failedAttempts++;
-        if (failedAttempts >= MAX_ATTEMPTS) {
-          cloudState.accountBlocked = true;
-          await saveCloudState();
-          mulisiBlockedMessage();
+        if (!role) { haqiErrorStyle(); lockError.textContent = "User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!"; lockUser.focus(); return; }
+        if (cloudState.accountBlocked && role !== "superadmin") { mulisiBlockedMessage(); return; }
+
+        if (await checkPassword(role, lockPassword.value)) {
+          failedAttempts = 0;
+          if (role === "superadmin" && cloudState.accountBlocked) { cloudState.accountBlocked = false; await saveCloudState(); }
+          currentRole = role;
+          lockPassword.value = ""; haqiErrorStyle(); lockUser.disabled = false;
+          lockScreen.classList.add("hidden");
+          currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
+          mainApp.style.display = "block";
+          try { sessionStorage.setItem(LOGIN_SESSION_KEY, currentRole); } catch (e) {}
+          agarsiisi(); deebisiTimer();
         } else {
-          haqiErrorStyle();
-          lockError.textContent = "User ykn Password dogoggoraa! Yaalii hafe: " + (MAX_ATTEMPTS - failedAttempts);
+          failedAttempts++;
+          if (failedAttempts >= MAX_ATTEMPTS) { cloudState.accountBlocked = true; await saveCloudState(); mulisiBlockedMessage(); }
+          else { haqiErrorStyle(); lockError.textContent = "User ykn Password dogoggoraa! Yaalii hafe: " + (MAX_ATTEMPTS - failedAttempts); }
+          lockPassword.select();
         }
-        lockPassword.select();
+      } finally {
+        lockButton.disabled = false;
+        lockButton.textContent = currentRole ? "Bani" : "Seeni (Login)";
       }
     }
-   }
     async function changePassword() {
       await loadCloudStateOnce();
-      var role = addaBaasiUser(lockUser.value);
-      if (!role) {
-        var askUser = prompt("Password User kamii jijjiiruu barbaadda? (Eng. Chala ykn Eng. Humnesa):");
-        if (askUser === null) return;
-        role = addaBaasiUser(askUser);
-        if (!role) {
-          alert("Maqaa User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!");
-          return;
-        }
-      }
-
+      var role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("Password User kamii jijjiiruu barbaadda? (Eng. Chala ykn Eng. Humnesa):"));
+      if (!role) return;
       var roleLabel = maqaaFayyadamaa(role);
       var current = prompt("Password ammaa kan " + roleLabel + " galchi:");
-      if (current === null) return;
-      var isValid = await checkPassword(role, current);
-      if (!isValid) {
-        alert("Password ammaa dogoggoraa dha!");
-        return;
-      }
-
-      var newPassword = prompt("Password haaraa kan " + roleLabel + " galchi:");
-      if (newPassword === null) return;
-      newPassword = newPassword.trim();
-      if (!newPassword) {
-        alert("Password duwwaa ta'uu hin danda'u!");
-        return;
-      }
-
-      var confirmPassword = prompt("Password haaraa irra deebi'ii mirkaneessi:");
-      if (confirmPassword === null) return;
-      if (newPassword !== confirmPassword.trim()) {
-        alert("Password haaraan wal hin simne!");
-        return;
-      }
-
+      if (current === null || !(await checkPassword(role, current))) { if (current !== null) alert("Password ammaa dogoggoraa dha!"); return; }
+      var newPassword = (prompt("Password haaraa kan " + roleLabel + " galchi:") || "").trim();
+      if (!newPassword) { alert("Password duwwaa ta'uu hin danda'u!"); return; }
+      if (newPassword !== (prompt("Password haaraa irra deebi'ii mirkaneessi:") || "").trim()) { alert("Password haaraan wal hin simne!"); return; }
       var hashed = await hashPassword(newPassword);
-      if (role === "superadmin") cloudState.superadminHash = hashed;
-      else cloudState.hojjetaaHash = hashed;
+      if (role === "superadmin") cloudState.superadminHash = hashed; else cloudState.hojjetaaHash = hashed;
       await saveCloudState();
-
-      lockPassword.value = "";
-      haqiErrorStyle();
-      lockError.style.color = "#006622";
+      lockPassword.value = ""; haqiErrorStyle(); lockError.style.color = "#006622";
       lockError.textContent = "Password " + roleLabel + " milkaa'inaan jijjiirameera.";
     }
 
     async function forgotPassword() {
       await loadCloudStateOnce();
-      var role = addaBaasiUser(lockUser.value);
-      if (!role) {
-        var askUser = prompt("User kamii password irraanfate? (Eng. Chala ykn Eng. Humnesa):");
-        if (askUser === null) return;
-        role = addaBaasiUser(askUser);
-        if (!role) {
-          alert("Maqaa User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!");
-          return;
-        }
-      }
-
+      var role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("User kamii password irraanfate? (Eng. Chala ykn Eng. Humnesa):"));
+      if (!role) return;
       if (role === "hojjetaa") {
-        cloudState.passResetReq = true;
-        await saveCloudState();
-        haqiErrorStyle();
-        lockError.style.color = "#856404";
-        lockError.textContent = "Gaaffiin password deebisuu gara Super Admin (Eng. Chala) ergameera! Maaloo Eng. Chala qunnami.";
-        alert("Gaaffiin keessan gara Super Admin (Eng. Chala) ergameera!");
-        return;
+        cloudState.passResetReq = true; await saveCloudState();
+        haqiErrorStyle(); lockError.style.color = "#856404";
+        lockError.textContent = "Gaaffiin gara Super Admin (Eng. Chala) ergameera!";
+        alert("Gaaffiin keessan gara Super Admin (Eng. Chala) ergameera!"); return;
       }
-
-      var masterCode = prompt("Password Eng. Chala deebisuuf koodii nageenyaa (CHALA2026) galchi:");
-      if (masterCode === null) return;
-      if (masterCode.trim() !== "CHALA2026") {
-        alert("Koodiin nageenyaa dogoggoraa dha!");
-        return;
-      }
-
-      cloudState.superadminHash = null;
-      cloudState.accountBlocked = false;
-      await saveCloudState();
-      failedAttempts = 0;
-      lockPassword.value = "";
-      haqiErrorStyle();
-      lockError.style.color = "#006622";
+      if ((prompt("Koodii nageenyaa (CHALA2026) galchi:") || "").trim() !== "CHALA2026") { alert("Koodiin dogoggoraa dha!"); return; }
+      cloudState.superadminHash = null; cloudState.accountBlocked = false; await saveCloudState();
+      failedAttempts = 0; lockPassword.value = ""; haqiErrorStyle(); lockError.style.color = "#006622";
       lockError.textContent = "Password Eng. Chala gara jalqabaa (1234) deebifameera.";
     }
+
     async function hayyamiPassReset() {
       if (currentRole !== "superadmin") return;
-      cloudState.hojjetaaHash = null;
-      cloudState.passResetReq = false;
-      cloudState.accountBlocked = false;
-      await saveCloudState();
-      failedAttempts = 0;
-      agarsiisi();
-      alert("Milkaa'eera! Accountiin banameera, akkasumas password Eng. Humnesa gara jalqabaa (01) deebifameera.");
+      cloudState.hojjetaaHash = null; cloudState.passResetReq = false; cloudState.accountBlocked = false;
+      await saveCloudState(); failedAttempts = 0; agarsiisi();
+      alert("Accountiin banameera, password Eng. Humnesa gara 01 deebifameera.");
     }
 
     async function dhiisiPassReset() {
       if (currentRole !== "superadmin") return;
-      cloudState.passResetReq = false;
-      await saveCloudState();
-      agarsiisi();
+      cloudState.passResetReq = false; await saveCloudState(); agarsiisi();
     }
 
     function exportToExcel() {
-      if (list.length === 0) {
-        alert("Daataan gara Excel ergamu hin jiru!");
-        return;
-      }
-      var csvRows = [];
-      csvRows.push(["Lakk", "Guyyaa", "Raawwii", "Gabatee", "Qarshii", "Maqaa Torbee", "Kan Galmeesse"].join(","));
-
-      var waliiGalaa = 0;
-      var summary = {};
-
-      list.forEach(function(item, index) {
-        var qarshii = Number(item.qarshii) || 0;
-        waliiGalaa += qarshii;
+      if (list.length === 0) { alert("Daataan gara Excel ergamu hin jiru!"); return; }
+      var csvRows = [["Lakk", "Guyyaa", "Raawwii", "Gabatee", "Qarshii", "Maqaa Torbee", "Kan Galmeesse"].join(",")];
+      var waliiGalaa = 0, summary = {};
+      list.forEach((item, index) => {
+        var qarshii = Number(item.qarshii) || 0; waliiGalaa += qarshii;
         if (!summary[item.raawwii]) summary[item.raawwii] = { count: 0, money: 0 };
-        summary[item.raawwii].count++;
-        summary[item.raawwii].money += qarshii;
-
-        var row = [
-          index + 1,
-          '"' + String(item.guyyaa || "").replace(/"/g, '""') + '"',
-          '"' + String(item.raawwii || "").replace(/"/g, '""') + '"',
-          '"' + String(item.gabatee || "").replace(/"/g, '""') + '"',
-          qarshii,
-          '"' + String(item.torbee || "").replace(/"/g, '""') + '"',
-          '"' + String(item.recordedBy || "Eng. Chala").replace(/"/g, '""') + '"'
-        ];
-        csvRows.push(row.join(","));
+        summary[item.raawwii].count++; summary[item.raawwii].money += qarshii;
+        csvRows.push([index + 1, `"${String(item.guyyaa||"").replace(/"/g,'""')}"`, `"${String(item.raawwii||"").replace(/"/g,'""')}"`, `"${String(item.gabatee||"").replace(/"/g,'""')}"`, qarshii, `"${String(item.torbee||"").replace(/"/g,'""')}"`, `"${String(item.recordedBy||"Eng. Chala").replace(/"/g,'""')}"`].join(","));
       });
-
-      csvRows.push(["", "", "", "Ida'ama Waliigalaa:", waliiGalaa, "", ""].join(","));
-      csvRows.push("");
-      csvRows.push(["Cuunfaa Ida'ama Waliigalaa (Gosa Raawwiitiin)"].join(","));
-      csvRows.push(["Lakk", "Gosa Raawwii", "Baay'ina Hojii", "Ida'ama Qarshii"].join(","));
-
-      var num = 1;
-      var totalCount = 0;
-      Object.keys(summary).forEach(function(name) {
-        totalCount += summary[name].count;
-        csvRows.push([
-          num++,
-          '"' + String(name).replace(/"/g, '""') + '"',
-          summary[name].count,
-          summary[name].money
-        ].join(","));
-      });
+      csvRows.push(["", "", "", "Ida'ama Waliigalaa:", waliiGalaa, "", ""].join(","), "", ["Cuunfaa Ida'ama Waliigalaa"].join(","), ["Lakk", "Gosa Raawwii", "Baay'ina Hojii", "Ida'ama Qarshii"].join(","));
+      var num = 1, totalCount = 0;
+      Object.keys(summary).forEach(name => { totalCount += summary[name].count; csvRows.push([num++, `"${String(name).replace(/"/g,'""')}"`, summary[name].count, summary[name].money].join(",")); });
       csvRows.push(["", "Ida'ama Cuunfaa Waliigalaa:", totalCount, waliiGalaa].join(","));
-
-      var csvContent = "\uFEFF" + csvRows.join("\n");
-      var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      var blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
       var url = URL.createObjectURL(blob);
-      var link = document.createElement("a");
-      link.href = url;
-      link.download = "CA_System_Gabaasa_" + new Date().toISOString().slice(0, 10) + ".csv";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-    }
-    function openPrintModal() {
-      printModal.classList.add("show");
-    }
-
-    function closePrintModal() {
-      printModal.classList.remove("show");
+      var link = document.createElement("a"); link.href = url; link.download = "CA_System_Gabaasa_" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
     }
 
     function triggerPrintSection(mode) {
-      closePrintModal();
+      printModal.classList.remove("show");
       document.body.classList.remove("print-only-main", "print-only-summary");
-      if (mode === "main") {
-        document.body.classList.add("print-only-main");
-      } else if (mode === "summary") {
-        document.body.classList.add("print-only-summary");
-      }
-      setTimeout(function() {
-        window.print();
-        document.body.classList.remove("print-only-main", "print-only-summary");
-      }, 150);
+      if (mode === "main") document.body.classList.add("print-only-main");
+      else if (mode === "summary") document.body.classList.add("print-only-summary");
+      setTimeout(() => { window.print(); document.body.classList.remove("print-only-main", "print-only-summary"); }, 150);
     }
 
     async function shareReport() {
-      var waliiGalaa = document.getElementById("waliiGalaa").textContent;
-      var baayina = document.getElementById("cuunfaaCount").textContent;
-      var text = "CA System - Raawwii Guyyaa Guyyaa Ogeessota Konkolaataa\n" +
-                 "Baay'ina Hojii Waliigalaa: " + baayina + "\n" +
-                 "Ida'ama Qarshii Waliigalaa: " + waliiGalaa + " ETB\n\n" +
-                 "Tarreeffama Raawwii:\n";
-
-      list.forEach(function(item, i) {
-        text += (i + 1) + ". " + item.guyyaa + " | " + item.raawwii + " | " + item.gabatee + " | " + Number(item.qarshii).toLocaleString() + " ETB (" + (item.recordedBy || "Eng. Chala") + ")\n";
-      });
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "Gabaasa Raawwii Ogeessota Konkolaataa",
-            text: text
-          });
-        } catch (e) {}
-      } else if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(text);
-          alert("Gabaasni gara Clipboard (Copy) ta'eera! WhatsApp, Telegram ykn Email irratti Paste gootee ergi.");
-        } catch (e) {
-          alert("Copy gochuu hin dandeenye.");
-        }
-      } else {
-        alert(text);
-      }
+      var text = `CA System - Gabaasa Raawwii\nBaay'ina Hojii: ${document.getElementById("cuunfaaCount").textContent}\nIda'ama Qarshii: ${document.getElementById("waliiGalaa").textContent} ETB\n\n`;
+      list.forEach((item, i) => { text += `${i + 1}. ${item.guyyaa} | ${item.raawwii} | ${item.gabatee} | ${Number(item.qarshii).toLocaleString()} ETB\n`; });
+      if (navigator.share) { try { await navigator.share({ title: "Gabaasa CA System", text }); } catch (e) {} }
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(text); alert("Gabaasni gara Clipboard (Copy) ta'eera!"); }
     }
 
     async function refreshApp() {
-      document.getElementById("searchGabatee").value = "";
-      qulqulleessiForm();
-      await loadCloudStateOnce();
-      agarsiisi();
-      alert("Daataan online haaromfameera!");
+      document.getElementById("searchGabatee").value = ""; qulqulleessiForm(); await loadCloudStateOnce(); agarsiisi(); alert("Daataan online haaromfameera!");
     }
 
     document.getElementById("btnDabali").addEventListener("click", dabali);
@@ -1145,39 +713,26 @@
     document.getElementById("forgotPassword").addEventListener("click", forgotPassword);
     document.getElementById("logoutButton").addEventListener("click", logout);
     document.getElementById("btnExcel").addEventListener("click", exportToExcel);
-    document.getElementById("btnPrint").addEventListener("click", openPrintModal);
-    document.getElementById("btnPrintMainOnly").addEventListener("click", function() { triggerPrintSection("main"); });
-    document.getElementById("btnPrintSummaryOnly").addEventListener("click", function() { triggerPrintSection("summary"); });
-    document.getElementById("btnClosePrintModal").addEventListener("click", closePrintModal);
+    document.getElementById("btnPrint").addEventListener("click", () => printModal.classList.add("show"));
+    document.getElementById("btnPrintMainOnly").addEventListener("click", () => triggerPrintSection("main"));
+    document.getElementById("btnPrintSummaryOnly").addEventListener("click", () => triggerPrintSection("summary"));
+    document.getElementById("btnClosePrintModal").addEventListener("click", () => printModal.classList.remove("show"));
     document.getElementById("btnShare").addEventListener("click", shareReport);
     document.getElementById("btnRefresh").addEventListener("click", refreshApp);
     document.getElementById("btnApprovePassReset").addEventListener("click", hayyamiPassReset);
     document.getElementById("btnDismissPassReset").addEventListener("click", dhiisiPassReset);
-
-    lockUser.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") lockPassword.focus();
-    });
-    lockPassword.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") baniFuula();
-    });
-    ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach(function(eventName) {
-      document.addEventListener(eventName, deebisiTimer, true);
-    });
+    lockUser.addEventListener("keydown", e => { if (e.key === "Enter") lockPassword.focus(); });
+    lockPassword.addEventListener("keydown", e => { if (e.key === "Enter") baniFuula(); });
+    ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach(ev => document.addEventListener(ev, deebisiTimer, true));
 
     (async function initApp() {
       await loadCloudStateOnce();
       var savedRole = null;
       try { savedRole = sessionStorage.getItem(LOGIN_SESSION_KEY); } catch (e) {}
       if (savedRole === "superadmin" || savedRole === "hojjetaa") {
-        currentRole = savedRole;
-        currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
-        lockScreen.classList.add("hidden");
-        mainApp.style.display = "block";
-        agarsiisi();
-        deebisiTimer();
-      } else {
-        loginScreen();
-      }
+        currentRole = savedRole; currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
+        lockScreen.classList.add("hidden"); mainApp.style.display = "block"; agarsiisi(); deebisiTimer();
+      } else { loginScreen(); }
     })();
   </script>
 </body>
