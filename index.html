@@ -371,7 +371,7 @@
       if (currentRole === "superadmin" && (cloudState.passResetReq || cloudState.accountBlocked)) {
         passResetBox.style.display = "block";
         passResetMessage.textContent = cloudState.accountBlocked ? "Accountiin cufameera (Blocked). Banuuf 'Hayyami' tuqi." : "Eng. Humnesa password deebisuu gaafateera.";
-      } else passResetBox.style.display = "none";
+      } else { passResetBox.style.display = "none"; }
 
       const pending = list.filter(it => it.deleteRequested);
       if (currentRole === "superadmin" && pending.length > 0) {
@@ -381,7 +381,7 @@
           tr.innerHTML = `<td class="center">${idx + 1}</td><td>${escapeHtml(it.guyyaa)}</td><td>${escapeHtml(it.raawwii)}</td><td>${escapeHtml(it.gabatee)}</td><td class="right">${(Number(it.qarshii)||0).toLocaleString()}</td><td>${escapeHtml(it.recordedBy||"Eng. Chala")}</td><td>${escapeHtml(it.deleteReason)}</td><td class="center"><button class="btn-del" onclick="window._appDel(${it.id},true)">Hayyami</button><button class="btn-reject" onclick="window._appRej(${it.id})">Dhiisi</button></td>`;
           pendingBody.appendChild(tr);
         });
-      } else pendingBox.style.display = "none";
+      } else { pendingBox.style.display = "none"; }
 
       body1.innerHTML = "";
       filtered.forEach((it, idx) => {
@@ -406,6 +406,8 @@
       document.getElementById("waliiGalaa").textContent = waliiGalaa.toLocaleString();
       document.getElementById("cuunfaaCount").textContent = sCount;
       document.getElementById("cuunfaaMoney").textContent = sMoney.toLocaleString();
+    }
+
     }
 
     window._appEdit = gulaali; window._appDel = haqiAdmin; window._appRej = kuffisiHaquu; window._appReq = gaafadhuHaquu;
