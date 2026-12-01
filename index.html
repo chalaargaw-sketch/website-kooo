@@ -103,9 +103,15 @@
       display: none;
       place-items: center;
       padding: 16px;
-      background-color: #06180f;
+      background-color: #3a1228;
+      background-image:
+        linear-gradient(rgba(15, 5, 12, 0.35), rgba(15, 5, 12, 0.45)),
+        url("car.png"),
+        url("car.jpg"),
+        linear-gradient(135deg, #2b4c5e 0%, #8f3a68 50%, #c96295 100%);
       background-size: cover;
       background-position: center;
+      background-repeat: no-repeat;
     }
     #lockScreen.open { display: grid; }
     #lockCard {
@@ -114,8 +120,9 @@
       padding: 24px;
       border: 2px solid #00b050;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
     #lockCard h3 { margin-top: 0; margin-bottom: 4px; color: #006622; }
@@ -145,17 +152,6 @@
       cursor: pointer;
       font-size: 13px;
       text-decoration: underline;
-    }
-    .btn-download-car {
-      margin-top: 12px;
-      background: #0b2e1d;
-      color: #a8ffcb;
-      border: 1px solid #00b050;
-      padding: 6px 12px;
-      border-radius: 5px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: bold;
     }
     .auth-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .btn-logout {
@@ -212,7 +208,6 @@
         <button type="button" id="forgotPassword">Forgot Password?</button>
         <button type="button" id="changePassword">Change Password</button>
       </div>
-      <button type="button" id="btnDownloadCar" class="btn-download-car">Suuraa Konkolaataa Download</button>
     </div>
   </div>
 
@@ -399,35 +394,6 @@
       var currentUserBadge = document.getElementById("currentUserBadge");
       var btnDabali = document.getElementById("btnDabali");
       var btnCancelEdit = document.getElementById("btnCancelEdit");
-
-      var CAR_SVG =
-        "<svg xmlns='http://w3.org' viewBox='0 0 1280 720'>" +
-        "<defs>" +
-        "<linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#04170e'/><stop offset='100%' stop-color='#0c3b24'/></linearGradient>" +
-        "<linearGradient id='carPaint' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='#008f40'/><stop offset='50%' stop-color='#00d964'/><stop offset='100%' stop-color='#00662c'/></linearGradient>" +
-        "<linearGradient id='glass' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#102a1d'/><stop offset='100%' stop-color='#040d08'/></linearGradient>" +
-        "</defs>" +
-        "<rect width='1280' height='720' fill='url(#sky)'/>" +
-        "<circle cx='980' cy='160' r='90' fill='#00b050' opacity='0.14'/>" +
-        "<path d='M0 540 L1280 540 L1280 720 L0 720 Z' fill='#050d09'/>" +
-        "<line x1='0' y1='565' x2='1280' y2='565' stroke='#00b050' stroke-width='4' opacity='0.5'/>" +
-        "<ellipse cx='640' cy='545' rx='510' ry='26' fill='#000' opacity='0.75'/>" +
-        "<path d='M160 475 Q175 415 260 400 L405 375 Q505 280 695 280 Q860 280 960 375 L1085 398 Q1135 412 1140 475 L1130 508 L170 508 Z' fill='url(#carPaint)' stroke='#b8ffd6' stroke-width='3'/>" +
-        "<path d='M430 375 Q515 300 685 300 Q825 300 920 375 Z' fill='url(#glass)' stroke='#66ffaa' stroke-width='2'/>" +
-        "<line x1='670' y1='300' x2='670' y2='375' stroke='#00b050' stroke-width='7'/>" +
-        "<path d='M280 435 L980 435' stroke='#a8ffcb' stroke-width='2' opacity='0.6'/>" +
-        "<ellipse cx='1115' cy='432' rx='26' ry='11' fill='#fff9c4'/>" +
-        "<ellipse cx='185' cy='432' rx='18' ry='11' fill='#ff3b30'/>" +
-        "<circle cx='355' cy='508' r='74' fill='#0f0f0f' stroke='#999' stroke-width='6'/>" +
-        "<circle cx='355' cy='508' r='42' fill='#222' stroke='#00d964' stroke-width='4'/>" +
-        "<circle cx='355' cy='508' r='14' fill='#00d964'/>" +
-        "<circle cx='955' cy='508' r='74' fill='#0f0f0f' stroke='#999' stroke-width='6'/>" +
-        "<circle cx='955' cy='508' r='42' fill='#222' stroke='#00d964' stroke-width='4'/>" +
-        "<circle cx='955' cy='508' r='14' fill='#00d964'/>" +
-        "</svg>";
-
-      var CAR_DATA_URL = "data:image/svg+xml;utf8," + encodeURIComponent(CAR_SVG);
-      lockScreen.style.backgroundImage = "linear-gradient(135deg, rgba(4, 20, 12, 0.72), rgba(0, 45, 20, 0.68)), url(\"" + CAR_DATA_URL + "\")";
 
       document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
       document.addEventListener("keydown", function(e) {
@@ -751,214 +717,6 @@
         document.getElementById("cuunfaaCount").textContent = summaryCount;
         document.getElementById("cuunfaaMoney").textContent = summaryMoney.toLocaleString();
       }
-      function addaBaasiUser(userText) {
-        var u = String(userText || "").trim().toLowerCase();
-        if (u === "eng. chala" || u === "eng.chala" || u === "chala" || u === "super admin" || u === "superadmin" || u === "admin") {
-          return "superadmin";
-        }
-        if (u === "eng. humnesa" || u === "eng.humnesa" || u === "humnesa" || u === "01" || u === "hojjetaa") {
-          return "hojjetaa";
-        }
-        return null;
-      }
-
-      function mulisiBlockedMessage() {
-        lockError.classList.add("blocked-box");
-        lockError.textContent = "ACCOUNT BLOCKED! Si'a 3 ol dogoggortaniittu. Maaloo Super Admin (Eng. Chala) qunnamaa!";
-      }
-
-      function haqiErrorStyle() {
-        lockError.classList.remove("blocked-box");
-        lockError.textContent = "";
-      }
-
-      function cufiYerooDubbisa() {
-        haqiErrorStyle();
-        lockPassword.value = "";
-        if (currentRole) {
-          lockUser.value = maqaaFayyadamaa(currentRole);
-          lockUser.disabled = true;
-        }
-        lockTitle.textContent = "CA System - Cufameera";
-        lockDescription.textContent = "Itti fufuuf Password galchi.";
-        lockButton.textContent = "Bani";
-        lockScreen.classList.add("open");
-        lockPassword.focus();
-      }
-
-      function loginScreen() {
-        clearTimeout(inactivityTimer);
-        currentRole = null;
-        try { sessionStorage.removeItem(LOGIN_SESSION_KEY); } catch (e) {}
-        mainApp.style.display = "none";
-        haqiErrorStyle();
-        lockUser.value = "";
-        lockUser.disabled = false;
-        lockPassword.value = "";
-        lockTitle.textContent = "CA System";
-        lockDescription.textContent = "User fi Password galchuun seeni.";
-        lockButton.textContent = "Seeni (Login)";
-        lockScreen.classList.add("open");
-
-        var isBlocked = false;
-        try { isBlocked = localStorage.getItem(BLOCKED_KEY) === "true"; } catch (e) {}
-        if (isBlocked) mulisiBlockedMessage();
-        lockUser.focus();
-      }
-
-      function logout() {
-        if (!confirm("Dhugumaan logout gochuu barbaaddaa?")) return;
-        qulqulleessiForm();
-        loginScreen();
-      }
-
-      function deebisiTimer() {
-        if (lockScreen.classList.contains("open")) return;
-        clearTimeout(inactivityTimer);
-        inactivityTimer = setTimeout(cufiYerooDubbisa, INACTIVITY_MS);
-      }
-
-      async function baniFuula() {
-        var role = addaBaasiUser(lockUser.value);
-        if (!role) {
-          if (lockPassword.value === DEFAULT_STAFF_PASS) role = "hojjetaa";
-          else if (lockPassword.value === DEFAULT_ADMIN_PASS) role = "superadmin";
-        }
-
-        if (!role) {
-          haqiErrorStyle();
-          lockError.textContent = "User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!";
-          lockUser.focus();
-          return;
-        }
-
-        var isBlocked = false;
-        try { isBlocked = localStorage.getItem(BLOCKED_KEY) === "true"; } catch (e) {}
-
-        if (isBlocked && role !== "superadmin") {
-          mulisiBlockedMessage();
-          return;
-        }
-
-        var isValid = await checkPassword(role, lockPassword.value);
-
-        if (isValid) {
-          failedAttempts = 0;
-          if (role === "superadmin" && isBlocked) {
-            try { localStorage.removeItem(BLOCKED_KEY); } catch (e) {}
-          }
-          currentRole = role;
-          lockPassword.value = "";
-          haqiErrorStyle();
-          lockUser.disabled = false;
-          lockScreen.classList.remove("open");
-          currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
-          mainApp.style.display = "block";
-          try { sessionStorage.setItem(LOGIN_SESSION_KEY, currentRole); } catch (e) {}
-          agarsiisi();
-          deebisiTimer();
-        } else {
-          failedAttempts++;
-          if (failedAttempts >= MAX_ATTEMPTS) {
-            try { localStorage.setItem(BLOCKED_KEY, "true"); } catch (e) {}
-            mulisiBlockedMessage();
-          } else {
-            haqiErrorStyle();
-            lockError.textContent = "User ykn Password dogoggoraa! Yaalii hafe: " + (MAX_ATTEMPTS - failedAttempts);
-          }
-          lockPassword.select();
-        }
-      }
-
-      async function changePassword() {
-        var role = addaBaasiUser(lockUser.value);
-        if (!role) {
-          var askUser = prompt("Password User kamii jijjiiruu barbaadda? (Eng. Chala ykn Eng. Humnesa):");
-          if (askUser === null) return;
-          role = addaBaasiUser(askUser);
-          if (!role) {
-            alert("Maqaa User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!");
-            return;
-          }
-        }
-
-        var roleLabel = maqaaFayyadamaa(role);
-        var current = prompt("Password ammaa kan " + roleLabel + " galchi:");
-        if (current === null) return;
-        var isValid = await checkPassword(role, current);
-        if (!isValid) {
-          alert("Password ammaa dogoggoraa dha!");
-          return;
-        }
-
-        var newPassword = prompt("Password haaraa kan " + roleLabel + " galchi:");
-        if (newPassword === null) return;
-        newPassword = newPassword.trim();
-        if (!newPassword) {
-          alert("Password duwwaa ta'uu hin danda'u!");
-          return;
-        }
-
-        var confirmPassword = prompt("Password haaraa irra deebi'ii mirkaneessi:");
-        if (confirmPassword === null) return;
-        if (newPassword !== confirmPassword.trim()) {
-          alert("Password haaraan wal hin simne!");
-          return;
-        }
-
-        try {
-          var key = role === "superadmin" ? ADMIN_PASS_KEY : STAFF_PASS_KEY;
-          var hashed = await hashPassword(newPassword);
-          localStorage.setItem(key, hashed);
-          lockPassword.value = "";
-          haqiErrorStyle();
-          lockError.style.color = "#006622";
-          lockError.textContent = "Password " + roleLabel + " milkaa'inaan jijjiirameera.";
-        } catch (e) {
-          alert("Password olkaa'uu hin dandeenye!");
-        }
-      }
-
-      async function forgotPassword() {
-        var role = addaBaasiUser(lockUser.value);
-        if (!role) {
-          var askUser = prompt("User kamii password irraanfate? (Eng. Chala ykn Eng. Humnesa):");
-          if (askUser === null) return;
-          role = addaBaasiUser(askUser);
-          if (!role) {
-            alert("Maqaa User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!");
-            return;
-          }
-        }
-
-        if (role === "hojjetaa") {
-          try { localStorage.setItem(PASS_RESET_REQ_KEY, "true"); } catch (e) {}
-          haqiErrorStyle();
-          lockError.style.color = "#856404";
-          lockError.textContent = "Gaaffiin password deebisuu gara Super Admin (Eng. Chala) ergameera! Maaloo Eng. Chala qunnami.";
-          alert("Gaaffiin keessan gara Super Admin (Eng. Chala) ergameera!");
-          return;
-        }
-
-        var masterCode = prompt("Password Eng. Chala deebisuuf koodii nageenyaa (CHALA2026) galchi:");
-        if (masterCode === null) return;
-        if (masterCode.trim() !== "CHALA2026") {
-          alert("Koodiin nageenyaa dogoggoraa dha!");
-          return;
-        }
-
-        try {
-          localStorage.removeItem(ADMIN_PASS_KEY);
-          localStorage.removeItem(BLOCKED_KEY);
-          failedAttempts = 0;
-          lockPassword.value = "";
-          haqiErrorStyle();
-          lockError.style.color = "#006622";
-          lockError.textContent = "Password Eng. Chala gara jalqabaa (1234) deebifameera.";
-        } catch (e) {
-          alert("Password deebisuu hin dandeenye!");
-        }
-      }
       function hayyamiPassReset() {
         if (currentRole !== "superadmin") return;
         try {
@@ -979,18 +737,6 @@
           localStorage.removeItem(PASS_RESET_REQ_KEY);
           agarsiisi();
         } catch (e) {}
-      }
-
-      function downloadCarImage() {
-        var blob = new Blob([CAR_SVG], { type: "image/svg+xml;charset=utf-8" });
-        var url = URL.createObjectURL(blob);
-        var link = document.createElement("a");
-        link.href = url;
-        link.download = "CA_System_Konkolaataa.svg";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
       }
 
       function exportToExcel() {
@@ -1104,7 +850,6 @@
       document.getElementById("changePassword").addEventListener("click", changePassword);
       document.getElementById("forgotPassword").addEventListener("click", forgotPassword);
       document.getElementById("logoutButton").addEventListener("click", logout);
-      document.getElementById("btnDownloadCar").addEventListener("click", downloadCarImage);
       document.getElementById("btnExcel").addEventListener("click", exportToExcel);
       document.getElementById("btnPrint").addEventListener("click", printReport);
       document.getElementById("btnShare").addEventListener("click", shareReport);
