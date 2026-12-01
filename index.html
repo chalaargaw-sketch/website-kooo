@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
   <title>Tooftaa</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; margin: 0; padding: 15px; background: #f4f6f8; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 15px; background: #f4f6f8; user-select: none; }
+    input, select, table { user-select: text; }
     .box { background: #fff; padding: 15px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 20px; font-size: 13px; }
     .box table { font-size: 12px; }
     #mainApp { width: 100%; max-width: 1440px; margin: 0 auto; }
@@ -37,14 +39,45 @@
       border-radius: 4px;
       border: 1px solid #ced4da;
     }
+    .user-badge {
+      font-size: 12px;
+      font-weight: bold;
+      color: #006622;
+      background: #e8f5e9;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #00b050;
+    }
     h3.sub-title { margin-top: 0; color: #006622; border-bottom: 2px solid #00b050; padding-bottom: 5px; }
     .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .field { display: flex; flex-direction: column; min-width: 0; }
-    .search-field { max-width: 420px; margin: 0 0 12px; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .search-field { flex: 1; min-width: 220px; max-width: 420px; margin: 0; }
+    .tool-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-tool {
+      padding: 8px 14px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      color: #fff;
+    }
+    .btn-print { background: #0d6efd; border-color: #0a58ca; }
+    .btn-share { background: #198754; border-color: #146c43; }
+    .btn-refresh { background: #6c757d; border-color: #565e64; }
     label { font-weight: bold; font-size: 13px; margin-bottom: 4px; }
     input, select { width: 100%; padding: 8px; border: 1px solid #666; border-radius: 4px; font-size: 14px; }
     .btn-add { background: #00b050; color: #000; font-weight: bold; padding: 10px 20px; border: 1px solid #000; border-radius: 4px; cursor: pointer; font-size: 15px; }
     .btn-del { background: #dc3545; color: #fff; border: none; padding: 5px 9px; border-radius: 3px; cursor: pointer; font-weight: bold; }
+    .locked-text { color: #888; font-size: 11px; font-style: italic; }
     table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 20px; font-size: 12px; }
     th, td { border: 1px solid #000; padding: 6px; }
     th { background: #00b050; color: #000; text-align: center; }
@@ -60,11 +93,11 @@
       z-index: 9999;
       display: none;
       place-items: center;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.85);
     }
     #lockScreen.open { display: grid; }
     #lockCard {
-      width: min(340px, calc(100% - 32px));
+      width: min(350px, calc(100% - 32px));
       box-sizing: border-box;
       padding: 24px;
       border: 2px solid #00b050;
@@ -73,8 +106,8 @@
       text-align: center;
     }
     #lockCard h3 { margin-top: 0; color: #006622; }
-    #lockPassword { width: 100%; box-sizing: border-box; margin: 12px 0; }
-    #lockError { min-height: 18px; color: #dc3545; font-size: 13px; }
+    #lockRole, #lockPassword { width: 100%; box-sizing: border-box; margin: 8px 0; }
+    #lockError { min-height: 18px; color: #dc3545; font-size: 13px; margin-bottom: 6px; }
     .password-actions {
       display: flex;
       justify-content: space-between;
@@ -116,27 +149,40 @@
       #lockCard { padding: 18px; }
       .password-actions { flex-wrap: wrap; justify-content: center; }
     }
+    @media print {
+      body { background: #fff; padding: 0; }
+      #lockScreen, .form-box, .toolbar, .btn-logout, .no-print { display: none !important; }
+      .box { border: none; padding: 0; margin-bottom: 10px; }
+      .table-wrap, #cuunfaaBox { overflow: visible; }
+      .table-wrap > table, #cuunfaaBox table { min-width: 100%; }
+    }
   </style>
 </head>
 <body>
   <div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
     <div id="lockCard">
       <h3 id="lockTitle">Seeni</h3>
-      <p id="lockDescription">Seenuuf jecha darbii galchi.</p>
-      <input type="password" id="lockPassword" placeholder="Jecha darbii" autocomplete="current-password">
+      <p id="lockDescription">Fayyadamaa filadhuutii koodii/jecha darbii galchi.</p>
+      <select id="lockRole" aria-label="Fayyadamaa filadhu">
+        <option value="hojjetaa">Hojjetaa (Koodii: 01)</option>
+        <option value="superadmin">Super Admin</option>
+      </select>
+      <input type="password" id="lockPassword" placeholder="Koodii / Jecha darbii" autocomplete="current-password">
       <div id="lockError"></div>
-      <button type="button" id="lockButton" class="btn-add">Seeni (Login)</button>
+      <button type="button" id="lockButton" class="btn-add" style="width: 100%;">Seeni (Login)</button>
       <div class="password-actions">
         <button type="button" id="forgotPassword">Forgot Password?</button>
         <button type="button" id="changePassword">Change Password</button>
       </div>
     </div>
   </div>
+
   <div id="mainApp" style="display: none;">
     <div class="box">
       <div class="header-bar">
         <h3>Raawwii Guyyaa Guyyaa Ogeessota Konkolaataa</h3>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <div class="auth-actions">
+          <span id="currentUserBadge" class="user-badge"></span>
           <div class="header-credit">
             Qopheessaa: Engineer Chala Argaw | Email: chalaargaw@gmail.com
           </div>
@@ -144,59 +190,68 @@
         </div>
       </div>
 
-      <div class="grid">
-        <div class="field">
-          <label for="guyyaa">Guyyaa</label>
-          <input type="text" id="guyyaa" placeholder="15/03/2019">
+      <div class="form-box">
+        <div class="grid">
+          <div class="field">
+            <label for="guyyaa">Guyyaa</label>
+            <input type="text" id="guyyaa" placeholder="15/03/2019">
+          </div>
+          <div class="field">
+            <label for="raawwii">Raawwii</label>
+            <select id="raawwii">
+              <option value="">Filadhu...</option>
+              <option value="Simannaa">Simannaa</option>
+              <option value="Tilmaamaa fi Jijjiirraa Maqaa">Tilmaamaa fi Jijjiirraa Maqaa</option>
+              <option value="Gaggeessaa Faayilaa">Gaggeessaa Faayilaa</option>
+              <option value="Gabatee Haaraa">Gabatee Haaraa</option>
+              <option value="Boolloo">Boolloo</option>
+              <option value="Libree Badeef">Libree Badeef</option>
+              <option value="Gabatee Badeef">Gabatee Badeef</option>
+              <option value="Dhaabbilee Suphaaf">Dhaabbilee Suphaaf</option>
+              <option value="Dhaabbilee Qulqullina Qaama Konkolaataaf">Dhaabbilee Qulqullina Qaama Konkolaataaf</option>
+              <option value="Oppireetaraaf">Oppireetaraaf</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gabatee">Gabatee</label>
+            <input type="text" id="gabatee" placeholder="OR-03-65130">
+          </div>
+          <div class="field">
+            <label for="qarshii">Qarshii</label>
+            <input type="number" id="qarshii" min="0" step="0.01" placeholder="1800">
+          </div>
+          <div class="field">
+            <label for="ogeessa">Ogeessa Raawwatee</label>
+            <input type="text" id="ogeessa" placeholder="Caalaa">
+          </div>
+          <div class="field">
+            <label for="torbee">Maqaa Torbee</label>
+            <select id="torbee">
+              <option value="">Filadhu...</option>
+              <option value="Wixata">Wixata</option>
+              <option value="Kibxata">Kibxata</option>
+              <option value="Roobii">Roobii</option>
+              <option value="Kamisa">Kamisa</option>
+              <option value="Jimaata">Jimaata</option>
+              <option value="Sanbata">Sanbata</option>
+              <option value="Dilbata">Dilbata</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label for="raawwii">Raawwii</label>
-          <select id="raawwii">
-            <option value="">Filadhu...</option>
-            <option value="Simannaa">Simannaa</option>
-            <option value="Tilmaamaa fi Jijjiirraa Maqaa">Tilmaamaa fi Jijjiirraa Maqaa</option>
-            <option value="Gaggeessaa Faayilaa">Gaggeessaa Faayilaa</option>
-            <option value="Gabatee Haaraa">Gabatee Haaraa</option>
-            <option value="Boolloo">Boolloo</option>
-            <option value="Libree Badeef">Libree Badeef</option>
-            <option value="Gabatee Badeef">Gabatee Badeef</option>
-            <option value="Dhaabbilee Suphaaf">Dhaabbilee Suphaaf</option>
-            <option value="Dhaabbilee Qulqullina Qaama Konkolaataaf">Dhaabbilee Qulqullina Qaama Konkolaataaf</option>
-            <option value="Oppireetaraaf">Oppireetaraaf</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="gabatee">Gabatee</label>
-          <input type="text" id="gabatee" placeholder="OR-03-65130">
-        </div>
-        <div class="field">
-          <label for="qarshii">Qarshii</label>
-          <input type="number" id="qarshii" min="0" step="0.01" placeholder="1800">
-        </div>
-        <div class="field">
-          <label>Ogeessa Raawwatee</label>
-          <input type="text" id="ogeessa" placeholder="Caalaa">
-        </div>
-        <div class="field">
-          <label for="torbee">Maqaa Torbee</label>
-          <select id="torbee">
-            <option value="">Filadhu...</option>
-            <option value="Wixata">Wixata</option>
-            <option value="Kibxata">Kibxata</option>
-            <option value="Roobii">Roobii</option>
-            <option value="Kamisa">Kamisa</option>
-            <option value="Jimaata">Jimaata</option>
-            <option value="Sanbata">Sanbata</option>
-            <option value="Dilbata">Dilbata</option>
-          </select>
-        </div>
+        <button type="button" id="btnDabali" class="btn-add">+ Gabateetti Dabali &amp; Save</button>
       </div>
-      <button type="button" id="btnDabali" class="btn-add">+ Gabateetti Dabali &amp; Save</button>
     </div>
 
-    <div class="field search-field">
-      <label for="searchGabatee">Gabatee barbaadi</label>
-      <input type="search" id="searchGabatee" placeholder="Lakkoofsa gabatee barreessi...">
+    <div class="toolbar">
+      <div class="field search-field">
+        <label for="searchGabatee">Gabatee barbaadi</label>
+        <input type="search" id="searchGabatee" placeholder="Lakkoofsa gabatee barreessi...">
+      </div>
+      <div class="tool-buttons">
+        <button type="button" id="btnPrint" class="btn-tool btn-print">Print (Maxxansi)</button>
+        <button type="button" id="btnShare" class="btn-tool btn-share">Share (Qoodi)</button>
+        <button type="button" id="btnRefresh" class="btn-tool btn-refresh">Refresh (Haaromsi)</button>
+      </div>
     </div>
 
     <div class="table-wrap">
@@ -210,7 +265,7 @@
             <th>Qarshii</th>
             <th>Ogeessa Raawwatee</th>
             <th>Maqaa Torbee</th>
-            <th>Haala / Gocha</th>
+            <th class="no-print">Haala / Gocha</th>
           </tr>
         </thead>
         <tbody id="body1"></tbody>
@@ -218,7 +273,7 @@
           <tr class="total">
             <td colspan="4" class="right">Ida'ama Waliigalaa:</td>
             <td id="waliiGalaa" class="right">0</td>
-            <td colspan="3"></td>
+            <td colspan="3" class="no-print"></td>
           </tr>
         </tfoot>
       </table>
@@ -246,271 +301,425 @@
       </table>
     </div>
   </div>
-
   <script>
-    var STORAGE_KEY = "amboo_data_1";
-    var PASSWORD_KEY = "amboo_password";
-    var LOGIN_SESSION_KEY = "amboo_logged_in";
-    var DEFAULT_PASSWORD = "1234";
-    var INACTIVITY_MS = 60000;
-    var list = [];
-    var inactivityTimer = null;
-    var lockScreen = document.getElementById("lockScreen");
-    var lockPassword = document.getElementById("lockPassword");
-    var lockError = document.getElementById("lockError");
-    var mainApp = document.getElementById("mainApp");
-    var lockTitle = document.getElementById("lockTitle");
-    var lockDescription = document.getElementById("lockDescription");
-    var lockButton = document.getElementById("lockButton");
+    (function() {
+      var STORAGE_KEY = "amboo_data_1";
+      var ADMIN_PASS_KEY = "amboo_superadmin_hash";
+      var STAFF_PASS_KEY = "amboo_hojjetaa_hash";
+      var LOGIN_SESSION_KEY = "amboo_logged_role";
 
-    function argadhuPassword() {
-      try {
-        return localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASSWORD;
-      } catch (e) {
-        return DEFAULT_PASSWORD;
-      }
-    }
+      var DEFAULT_ADMIN_PASS = "1234";
+      var DEFAULT_STAFF_PASS = "01";
+      var INACTIVITY_MS = 60000;
+      var MAX_ATTEMPTS = 3;
+      var LOCKOUT_MS = 30000;
 
-    try {
-      var saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) list = JSON.parse(saved);
-    } catch (e) {
-      list = [];
-    }
+      var list = [];
+      var currentRole = null;
+      var inactivityTimer = null;
+      var failedAttempts = 0;
+      var lockoutUntil = 0;
 
-    function escapeHtml(value) {
-      var div = document.createElement("div");
-      div.textContent = value == null ? "" : String(value);
-      return div.innerHTML;
-    }
+      var lockScreen = document.getElementById("lockScreen");
+      var lockRole = document.getElementById("lockRole");
+      var lockPassword = document.getElementById("lockPassword");
+      var lockError = document.getElementById("lockError");
+      var mainApp = document.getElementById("mainApp");
+      var lockTitle = document.getElementById("lockTitle");
+      var lockDescription = document.getElementById("lockDescription");
+      var lockButton = document.getElementById("lockButton");
+      var currentUserBadge = document.getElementById("currentUserBadge");
 
-    function olkaai() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    function dabali() {
-      var guyyaa = document.getElementById("guyyaa").value.trim();
-      var raawwii = document.getElementById("raawwii").value;
-      var gabatee = document.getElementById("gabatee").value.trim();
-      var qarshii = parseFloat(document.getElementById("qarshii").value);
-      var ogeessa = document.getElementById("ogeessa").value.trim();
-      var torbee = document.getElementById("torbee").value;
-
-      if (!guyyaa || !raawwii || !gabatee || !torbee) {
-        alert("Maaloo Guyyaa, Raawwii, Gabatee fi Maqaa Torbee guuti!");
-        return;
-      }
-      if (!Number.isFinite(qarshii) || qarshii < 0) {
-        alert("Maaloo qarshii sirrii galchi!");
-        return;
-      }
-
-      list.push({
-        id: Date.now(),
-        guyyaa: guyyaa,
-        raawwii: raawwii,
-        gabatee: gabatee,
-        qarshii: qarshii,
-        ogeessa: ogeessa,
-        torbee: torbee
+      // Eegumsa Anti-Hack (Right-click fi DevTools dhorkuu)
+      document.addEventListener("contextmenu", function(e) {
+        e.preventDefault();
+      });
+      document.addEventListener("keydown", function(e) {
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C" || e.key === "i" || e.key === "j" || e.key === "c")) ||
+          (e.ctrlKey && (e.key === "u" || e.key === "U" || e.key === "s" || e.key === "S"))
+        ) {
+          e.preventDefault();
+        }
       });
 
-      olkaai();
-      agarsiisi();
-      document.getElementById("raawwii").value = "";
-      document.getElementById("gabatee").value = "";
-      document.getElementById("qarshii").value = "";
-      document.getElementById("ogeessa").value = "";
-      document.getElementById("torbee").value = "";
-      document.getElementById("cuunfaaBox").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function haqi(id) {
-      var password = prompt("Haqsuuf jecha darbii bulchiinsa olaanaa galchi:");
-      if (password !== argadhuPassword()) {
-        if (password !== null) {
-          alert("Jecha darbii bulchiinsa olaanaa dogoggoraa dha!");
-        }
-        return;
+      // SHA-256 Password Hashing (Passwordiin ifatti akka hin mul'anneef)
+      async function hashPassword(text) {
+        var data = new TextEncoder().encode("amboo_salt_2026_" + text);
+        var hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        var hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
       }
 
-      if (confirm("Dhuguma sarara kana haquu barbaaddaa?")) {
-        list = list.filter(function(item) { return item.id !== id; });
+      async function checkPassword(role, inputPass) {
+        var key = role === "superadmin" ? ADMIN_PASS_KEY : STAFF_PASS_KEY;
+        var defaultPass = role === "superadmin" ? DEFAULT_ADMIN_PASS : DEFAULT_STAFF_PASS;
+        var savedHash = null;
+        try { savedHash = localStorage.getItem(key); } catch (e) {}
+        if (!savedHash) {
+          return inputPass === defaultPass;
+        }
+        var inputHash = await hashPassword(inputPass);
+        return inputHash === savedHash;
+      }
+
+      function maqaaFayyadamaa(role) {
+        return role === "superadmin" ? "Super Admin" : "Hojjetaa (Koodii: 01)";
+      }
+
+      function feiDaataa() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          list = saved ? JSON.parse(saved) : [];
+          if (!Array.isArray(list)) list = [];
+        } catch (e) {
+          list = [];
+        }
+      }
+      feiDaataa();
+
+      function escapeHtml(value) {
+        var div = document.createElement("div");
+        div.textContent = value == null ? "" : String(value);
+        return div.innerHTML;
+      }
+
+      function olkaai() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function dabali() {
+        var guyyaa = document.getElementById("guyyaa").value.trim();
+        var raawwii = document.getElementById("raawwii").value;
+        var gabatee = document.getElementById("gabatee").value.trim();
+        var qarshii = parseFloat(document.getElementById("qarshii").value);
+        var ogeessa = document.getElementById("ogeessa").value.trim();
+        var torbee = document.getElementById("torbee").value;
+
+        if (!guyyaa || !raawwii || !gabatee || !torbee) {
+          alert("Maaloo Guyyaa, Raawwii, Gabatee fi Maqaa Torbee guuti!");
+          return;
+        }
+        if (!Number.isFinite(qarshii) || qarshii < 0) {
+          alert("Maaloo qarshii sirrii galchi!");
+          return;
+        }
+
+        list.push({
+          id: Date.now(),
+          guyyaa: guyyaa,
+          raawwii: raawwii,
+          gabatee: gabatee,
+          qarshii: qarshii,
+          ogeessa: ogeessa,
+          torbee: torbee
+        });
+
         olkaai();
         agarsiisi();
+        document.getElementById("raawwii").value = "";
+        document.getElementById("gabatee").value = "";
+        document.getElementById("qarshii").value = "";
+        document.getElementById("ogeessa").value = "";
+        document.getElementById("torbee").value = "";
+        document.getElementById("cuunfaaBox").scrollIntoView({ behavior: "smooth" });
       }
-    }
 
-    function agarsiisi() {
-      var body1 = document.getElementById("body1");
-      var body2 = document.getElementById("body2");
-      var waliiGalaa = 0;
-      var summary = {};
-      var searchTerm = document.getElementById("searchGabatee").value.trim().toLowerCase();
-      var filteredList = list.filter(function(item) {
-        return String(item.gabatee || "").toLowerCase().includes(searchTerm);
-      });
+      async function haqi(id) {
+        if (currentRole !== "superadmin") {
+          alert("Sarara haquu kan danda'u Super Admin qofa!");
+          return;
+        }
 
-      body1.innerHTML = "";
-      filteredList.forEach(function(item, index) {
-        var qarshii = Number(item.qarshii) || 0;
-        waliiGalaa += qarshii;
-        if (!summary[item.raawwii]) summary[item.raawwii] = { count: 0, money: 0 };
-        summary[item.raawwii].count++;
-        summary[item.raawwii].money += qarshii;
+        var password = prompt("Haqsuuf jecha darbii Super Admin galchi:");
+        if (password === null) return;
+        var isValid = await checkPassword("superadmin", password);
+        if (!isValid) {
+          alert("Jecha darbii Super Admin dogoggoraa dha!");
+          return;
+        }
 
-        var row = document.createElement("tr");
-        row.innerHTML =
-          "<td class=\"center\">" + (index + 1) + "</td>" +
-          "<td>" + escapeHtml(item.guyyaa) + "</td>" +
-          "<td>" + escapeHtml(item.raawwii) + "</td>" +
-          "<td>" + escapeHtml(item.gabatee) + "</td>" +
-          "<td class=\"right\">" + qarshii.toLocaleString() + "</td>" +
-          "<td>" + escapeHtml(item.ogeessa) + "</td>" +
-          "<td>" + escapeHtml(item.torbee) + "</td>" +
-          "<td class=\"center\"><button type=\"button\" class=\"btn-del\" data-id=\"" + item.id + "\">Haquu</button></td>";
-        body1.appendChild(row);
-      });
+        if (confirm("Dhuguma sarara kana haquu barbaaddaa?")) {
+          list = list.filter(function(item) { return item.id !== id; });
+          olkaai();
+          agarsiisi();
+        }
+      }
 
-      body1.querySelectorAll(".btn-del").forEach(function(button) {
-        button.addEventListener("click", function() {
-          haqi(Number(button.dataset.id));
+      function agarsiisi() {
+        var body1 = document.getElementById("body1");
+        var body2 = document.getElementById("body2");
+        var waliiGalaa = 0;
+        var summary = {};
+        var searchTerm = document.getElementById("searchGabatee").value.trim().toLowerCase();
+        var filteredList = list.filter(function(item) {
+          return String(item.gabatee || "").toLowerCase().includes(searchTerm);
         });
-      });
 
-      body2.innerHTML = "";
-      var summaryCount = 0;
-      var summaryMoney = 0;
-      var number = 1;
-      Object.keys(summary).forEach(function(name) {
-        summaryCount += summary[name].count;
-        summaryMoney += summary[name].money;
-        var row = document.createElement("tr");
-        row.innerHTML =
-          "<td class=\"center\">" + number++ + "</td>" +
-          "<td>" + escapeHtml(name) + "</td>" +
-          "<td class=\"center\">" + summary[name].count + "</td>" +
-          "<td class=\"right\">" + summary[name].money.toLocaleString() + "</td>";
-        body2.appendChild(row);
-      });
+        body1.innerHTML = "";
+        filteredList.forEach(function(item, index) {
+          var qarshii = Number(item.qarshii) || 0;
+          waliiGalaa += qarshii;
+          if (!summary[item.raawwii]) summary[item.raawwii] = { count: 0, money: 0 };
+          summary[item.raawwii].count++;
+          summary[item.raawwii].money += qarshii;
 
-      document.getElementById("waliiGalaa").textContent = waliiGalaa.toLocaleString();
-      document.getElementById("cuunfaaCount").textContent = summaryCount;
-      document.getElementById("cuunfaaMoney").textContent = summaryMoney.toLocaleString();
-    }
+          var actionCell = currentRole === "superadmin"
+            ? "<button type=\"button\" class=\"btn-del\" data-id=\"" + item.id + "\">Haquu</button>"
+            : "<span class=\"locked-text\">Galmaa'eera</span>";
 
-    function cufiYerooDubbisa() {
-      lockError.textContent = "";
-      lockPassword.value = "";
-      lockTitle.textContent = "Fuulni cufameera";
-      lockDescription.textContent = "Itti fufuu barbaadde jecha darbii galchi.";
-      lockButton.textContent = "Bani";
-      lockScreen.classList.add("open");
-      lockPassword.focus();
-    }
+          var row = document.createElement("tr");
+          row.innerHTML =
+            "<td class=\"center\">" + (index + 1) + "</td>" +
+            "<td>" + escapeHtml(item.guyyaa) + "</td>" +
+            "<td>" + escapeHtml(item.raawwii) + "</td>" +
+            "<td>" + escapeHtml(item.gabatee) + "</td>" +
+            "<td class=\"right\">" + qarshii.toLocaleString() + "</td>" +
+            "<td>" + escapeHtml(item.ogeessa) + "</td>" +
+            "<td>" + escapeHtml(item.torbee) + "</td>" +
+            "<td class=\"center no-print\">" + actionCell + "</td>";
+          body1.appendChild(row);
+        });
 
-    function loginScreen() {
-      clearTimeout(inactivityTimer);
-      try { sessionStorage.removeItem(LOGIN_SESSION_KEY); } catch (e) {}
-      mainApp.style.display = "none";
-      lockError.textContent = "";
-      lockPassword.value = "";
-      lockTitle.textContent = "Login";
-      lockDescription.textContent = "Seenuuf jecha darbii galchi.";
-      lockButton.textContent = "Seeni (Login)";
-      lockScreen.classList.add("open");
-      lockPassword.focus();
-    }
+        body1.querySelectorAll(".btn-del").forEach(function(button) {
+          button.addEventListener("click", function() {
+            haqi(Number(button.dataset.id));
+          });
+        });
 
-    function logout() {
-      if (!confirm("Dhugumaan logout gochuu barbaaddaa?")) return;
-      loginScreen();
-    }
+        body2.innerHTML = "";
+        var summaryCount = 0;
+        var summaryMoney = 0;
+        var number = 1;
+        Object.keys(summary).forEach(function(name) {
+          summaryCount += summary[name].count;
+          summaryMoney += summary[name].money;
+          var row = document.createElement("tr");
+          row.innerHTML =
+            "<td class=\"center\">" + number++ + "</td>" +
+            "<td>" + escapeHtml(name) + "</td>" +
+            "<td class=\"center\">" + summary[name].count + "</td>" +
+            "<td class=\"right\">" + summary[name].money.toLocaleString() + "</td>";
+          body2.appendChild(row);
+        });
 
-    function deebisiTimer() {
-      if (lockScreen.classList.contains("open")) return;
-      clearTimeout(inactivityTimer);
-      inactivityTimer = setTimeout(cufiYerooDubbisa, INACTIVITY_MS);
-    }
-
-    function baniFuula() {
-      if (lockPassword.value === argadhuPassword()) {
-        lockPassword.value = "";
+        document.getElementById("waliiGalaa").textContent = waliiGalaa.toLocaleString();
+        document.getElementById("cuunfaaCount").textContent = summaryCount;
+        document.getElementById("cuunfaaMoney").textContent = summaryMoney.toLocaleString();
+      }
+      function cufiYerooDubbisa() {
         lockError.textContent = "";
-        lockScreen.classList.remove("open");
+        lockPassword.value = "";
+        if (currentRole) lockRole.value = currentRole;
+        lockRole.disabled = true;
+        lockTitle.textContent = "Fuulni cufameera";
+        lockDescription.textContent = "Itti fufuu barbaadde jecha darbii " + maqaaFayyadamaa(lockRole.value) + " galchi.";
+        lockButton.textContent = "Bani";
+        lockScreen.classList.add("open");
+        lockPassword.focus();
+      }
+
+      function loginScreen() {
+        clearTimeout(inactivityTimer);
+        currentRole = null;
+        try { sessionStorage.removeItem(LOGIN_SESSION_KEY); } catch (e) {}
+        mainApp.style.display = "none";
+        lockError.textContent = "";
+        lockPassword.value = "";
+        lockRole.disabled = false;
+        lockTitle.textContent = "Seeni (Login)";
+        lockDescription.textContent = "Fayyadamaa filadhuutii koodii/jecha darbii galchi.";
+        lockButton.textContent = "Seeni (Login)";
+        lockScreen.classList.add("open");
+        lockPassword.focus();
+      }
+
+      function logout() {
+        if (!confirm("Dhugumaan logout gochuu barbaaddaa?")) return;
+        loginScreen();
+      }
+
+      function deebisiTimer() {
+        if (lockScreen.classList.contains("open")) return;
+        clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(cufiYerooDubbisa, INACTIVITY_MS);
+      }
+
+      async function baniFuula() {
+        var now = Date.now();
+        if (now < lockoutUntil) {
+          var sec = Math.ceil((lockoutUntil - now) / 1000);
+          lockError.textContent = "Yaalii dogoggoraa baay'ate! Sekondii " + sec + " eegi.";
+          return;
+        }
+
+        var selectedRole = lockRole.value;
+        var isValid = await checkPassword(selectedRole, lockPassword.value);
+
+        if (isValid) {
+          failedAttempts = 0;
+          lockoutUntil = 0;
+          currentRole = selectedRole;
+          lockPassword.value = "";
+          lockError.textContent = "";
+          lockRole.disabled = false;
+          lockScreen.classList.remove("open");
+          currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
+          mainApp.style.display = "block";
+          try { sessionStorage.setItem(LOGIN_SESSION_KEY, currentRole); } catch (e) {}
+          agarsiisi();
+          deebisiTimer();
+        } else {
+          failedAttempts++;
+          if (failedAttempts >= MAX_ATTEMPTS) {
+            lockoutUntil = Date.now() + LOCKOUT_MS;
+            failedAttempts = 0;
+            lockError.textContent = "Yeroo 3 dogoggorte! Sekondii 30f cufameera.";
+          } else {
+            lockError.textContent = "Koodii dogoggoraa! Yaalii hafe: " + (MAX_ATTEMPTS - failedAttempts);
+          }
+          lockPassword.select();
+        }
+      }
+
+      async function changePassword() {
+        var selectedRole = lockRole.value;
+        var roleLabel = maqaaFayyadamaa(selectedRole);
+        var current = prompt("Jecha darbii ammaa kan " + roleLabel + " galchi:");
+        if (current === null) return;
+        var isValid = await checkPassword(selectedRole, current);
+        if (!isValid) {
+          alert("Jecha darbii ammaa dogoggoraa dha!");
+          return;
+        }
+
+        var newPassword = prompt("Jecha darbii haaraa kan " + roleLabel + " galchi:");
+        if (newPassword === null) return;
+        newPassword = newPassword.trim();
+        if (!newPassword) {
+          alert("Jecha darbii duwwaa ta'uu hin danda'u!");
+          return;
+        }
+
+        var confirmPassword = prompt("Jecha darbii haaraa irra deebi'ii mirkaneessi:");
+        if (confirmPassword === null) return;
+        if (newPassword !== confirmPassword.trim()) {
+          alert("Jecha darbii haaraan wal hin simne!");
+          return;
+        }
+
+        try {
+          var key = selectedRole === "superadmin" ? ADMIN_PASS_KEY : STAFF_PASS_KEY;
+          var hashed = await hashPassword(newPassword);
+          localStorage.setItem(key, hashed);
+          lockPassword.value = "";
+          lockError.textContent = "Jecha darbii " + roleLabel + " milkaa'inaan jijjiirameera.";
+        } catch (e) {
+          alert("Jecha darbii olkaa'uu hin dandeenye!");
+        }
+      }
+
+      async function forgotPassword() {
+        var selectedRole = lockRole.value;
+        var roleLabel = maqaaFayyadamaa(selectedRole);
+        var defaultPass = selectedRole === "superadmin" ? DEFAULT_ADMIN_PASS : DEFAULT_STAFF_PASS;
+
+        var adminVerify = prompt("Mirkaneessuuf jecha darbii Super Admin galchi:");
+        if (adminVerify === null) return;
+        var isAdminValid = await checkPassword("superadmin", adminVerify);
+        if (!isAdminValid) {
+          alert("Jecha darbii Super Admin dogoggoraa dha! Deebisuu hin dandeenye.");
+          return;
+        }
+
+        if (!confirm("Jecha darbii " + roleLabel + " gara jalqabaa (" + defaultPass + ") deebisuu barbaaddaa?")) return;
+        try {
+          var key = selectedRole === "superadmin" ? ADMIN_PASS_KEY : STAFF_PASS_KEY;
+          localStorage.removeItem(key);
+          lockPassword.value = "";
+          lockError.textContent = "Jecha darbii " + roleLabel + " gara " + defaultPass + " deebifameera.";
+        } catch (e) {
+          alert("Jecha darbii deebisuu hin dandeenye!");
+        }
+      }
+
+      // Print (Maxxansuu)
+      function printReport() {
+        window.print();
+      }
+
+      // Share (Qooduu)
+      async function shareReport() {
+        var waliiGalaa = document.getElementById("waliiGalaa").textContent;
+        var baayina = document.getElementById("cuunfaaCount").textContent;
+        var text = "Raawwii Guyyaa Guyyaa Ogeessota Konkolaataa\n" +
+                   "Baay'ina Hojii Waliigalaa: " + baayina + "\n" +
+                   "Ida'ama Qarshii Waliigalaa: " + waliiGalaa + " ETB\n\n" +
+                   "Tarreeffama Raawwii:\n";
+
+        list.forEach(function(item, i) {
+          text += (i + 1) + ". " + item.guyyaa + " | " + item.raawwii + " | " + item.gabatee + " | " + Number(item.qarshii).toLocaleString() + " ETB\n";
+        });
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Gabaasa Raawwii Ogeessota Konkolaataa",
+              text: text
+            });
+          } catch (e) {}
+        } else if (navigator.clipboard) {
+          try {
+            await navigator.clipboard.writeText(text);
+            alert("Gabaasni gara Clipboard (Copy) ta'eera! WhatsApp, Telegram ykn Email irratti Paste gootee ergi.");
+          } catch (e) {
+            alert("Copy gochuu hin dandeenye.");
+          }
+        } else {
+          alert(text);
+        }
+      }
+
+      // Refresh (Haaromsuu)
+      function refreshApp() {
+        document.getElementById("searchGabatee").value = "";
+        feiDaataa();
+        agarsiisi();
+        alert("Daataan haaromfameera!");
+      }
+
+      document.getElementById("btnDabali").addEventListener("click", dabali);
+      document.getElementById("searchGabatee").addEventListener("input", agarsiisi);
+      document.getElementById("lockButton").addEventListener("click", baniFuula);
+      document.getElementById("changePassword").addEventListener("click", changePassword);
+      document.getElementById("forgotPassword").addEventListener("click", forgotPassword);
+      document.getElementById("logoutButton").addEventListener("click", logout);
+      document.getElementById("btnPrint").addEventListener("click", printReport);
+      document.getElementById("btnShare").addEventListener("click", shareReport);
+      document.getElementById("btnRefresh").addEventListener("click", refreshApp);
+
+      lockPassword.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") baniFuula();
+      });
+      ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach(function(eventName) {
+        document.addEventListener(eventName, deebisiTimer, true);
+      });
+
+      var savedRole = null;
+      try { savedRole = sessionStorage.getItem(LOGIN_SESSION_KEY); } catch (e) {}
+      if (savedRole === "superadmin" || savedRole === "hojjetaa") {
+        currentRole = savedRole;
+        currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
         mainApp.style.display = "block";
-        try { sessionStorage.setItem(LOGIN_SESSION_KEY, "true"); } catch (e) {}
+        agarsiisi();
         deebisiTimer();
       } else {
-        lockError.textContent = "Jecha darbii dogoggoraa dha!";
-        lockPassword.select();
+        loginScreen();
       }
-    }
-
-    function changePassword() {
-      var current = prompt("Jecha darbii ammaa galchi:");
-      if (current === null) return;
-      if (current !== argadhuPassword()) {
-        alert("Jecha darbii ammaa dogoggoraa dha!");
-        return;
-      }
-
-      var newPassword = prompt("Jecha darbii haaraa galchi:");
-      if (newPassword === null) return;
-      newPassword = newPassword.trim();
-      if (newPassword.length < 4) {
-        alert("Jecha darbii yoo xiqqaate arfii qabaachuu qaba!");
-        return;
-      }
-
-      var confirmPassword = prompt("Jecha darbii haaraa irra deebi'ii galchi:");
-      if (confirmPassword !== newPassword) {
-        alert("Jecha darbii haaraa lama wal hin fakkaanne!");
-        return;
-      }
-
-      try {
-        localStorage.setItem(PASSWORD_KEY, newPassword);
-        alert("Jecha darbii jijjiirameera!");
-      } catch (e) {
-        alert("Jecha darbii olkaa’uu hin dandeenye!");
-      }
-    }
-
-    function forgotPassword() {
-      if (!confirm("Jecha darbii kana gara jecha darbii jalqabaa (1234) deebisuu barbaaddaa?")) return;
-      try {
-        localStorage.removeItem(PASSWORD_KEY);
-        lockPassword.value = "";
-        lockError.textContent = "Jecha darbii gara 1234 deebifameera.";
-      } catch (e) {
-        alert("Jecha darbii deebisuu hin dandeenye!");
-      }
-    }
-
-    document.getElementById("btnDabali").addEventListener("click", dabali);
-    document.getElementById("searchGabatee").addEventListener("input", agarsiisi);
-    document.getElementById("lockButton").addEventListener("click", baniFuula);
-    document.getElementById("changePassword").addEventListener("click", changePassword);
-    document.getElementById("forgotPassword").addEventListener("click", forgotPassword);
-    document.getElementById("logoutButton").addEventListener("click", logout);
-    lockPassword.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") baniFuula();
-    });
-    ["mousemove", "mousedown", "keydown", "touchstart", "scroll"].forEach(function(eventName) {
-      document.addEventListener(eventName, deebisiTimer, true);
-    });
-    agarsiisi();
-    var loggedIn = false;
-    try { loggedIn = sessionStorage.getItem(LOGIN_SESSION_KEY) === "true"; } catch (e) {}
-    if (loggedIn) {
-      mainApp.style.display = "block";
-      deebisiTimer();
-    } else {
-      loginScreen();
-    }
+    })();
   </script>
 </body>
 </html>
