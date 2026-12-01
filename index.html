@@ -218,7 +218,7 @@
   <script>
     var PROJECT_ID = "website-kooo";
     var API_KEY = "AIzaSyAQJYtbIyFFWDb0cgygujagc_zTBWeI_aE";
-    var FIRESTORE_URL = "https://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/ca_system/amboo_main_state?key=" + API_KEY;
+        var FIRESTORE_URL = "https://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/ca_system/amboo_main_state?updateMask.fieldPaths=payload&key=" + API_KEY;
 
     var cloudState = { list: [], superadminHash: null, hojjetaaHash: null, accountBlocked: false, passResetReq: false };
     var list = [], currentRole = null, editingId = null, inactivityTimer = null, failedAttempts = 0;
