@@ -93,8 +93,17 @@
     .center { text-align: center; }
     .total { background: #e8f5e9; font-weight: bold; font-size: 15px; }
     .table-wrap, #cuunfaaBox { overflow-x: auto; }
-    .table-wrap > table { min-width: 700px; }
+    .table-wrap {
+      max-height: 225px;
+      overflow-y: auto;
+      border: 1px solid #000;
+      margin-bottom: 20px;
+    }
+    .table-wrap > table { min-width: 700px; margin-bottom: 0; }
+    .table-wrap thead th { position: sticky; top: 0; z-index: 2; }
+    .table-wrap tfoot td { position: sticky; bottom: 0; z-index: 2; background: #e8f5e9; }
     #cuunfaaBox table { min-width: 420px; }
+
     #lockScreen {
       position: fixed;
       inset: 0;
