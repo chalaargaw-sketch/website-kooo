@@ -58,7 +58,6 @@
     .lock-field { text-align: left; margin: 10px 0; }
     .lock-field label { display: block; font-size: 12px; color: #004d1a; margin-bottom: 4px; }
     #lockError { min-height: 18px; color: #dc3545; font-size: 13px; margin: 8px 0; font-weight: bold; }
-    #lockError.blocked-box { background: #dc3545; color: #fff; padding: 10px; border-radius: 6px; border: 2px solid #7a000d; font-size: 13px; }
     .password-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
     .password-actions button { border: 0; background: transparent; color: #006622; cursor: pointer; font-size: 13px; text-decoration: underline; }
     .auth-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -215,27 +214,29 @@
         </tfoot>
       </table>
     </div>
+  </div>
   <script>
-    const PROJECT_ID = "website-kooo";
-    const API_KEY = "AIzaSyAQJYtbIyFFWDb0cgygujagc_zTBWeI_aE";
-    const FIRESTORE_URL = `https://googleapis.com{PROJECT_ID}/databases/(default)/documents/ca_system/amboo_main_state?key=${API_KEY}`;
+    var PROJECT_ID = "website-kooo";
+    var API_KEY = "AIzaSyAQJYtbIyFFWDb0cgygujagc_zTBWeI_aE";
+    var FIRESTORE_URL = "https://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/ca_system/amboo_main_state?key=" + API_KEY;
 
-    let cloudState = { list: [], superadminHash: null, hojjetaaHash: null, accountBlocked: false, passResetReq: false };
-    let list = [], currentRole = null, editingId = null, inactivityTimer = null, failedAttempts = 0;
+    var cloudState = { list: [], superadminHash: null, hojjetaaHash: null, accountBlocked: false, passResetReq: false };
+    var list = [], currentRole = null, editingId = null, inactivityTimer = null, failedAttempts = 0;
 
-    const lockScreen = document.getElementById("lockScreen");
-    const lockUser = document.getElementById("lockUser");
-    const lockPassword = document.getElementById("lockPassword");
-    const lockError = document.getElementById("lockError");
-    const mainApp = document.getElementById("mainApp");
-    const lockButton = document.getElementById("lockButton");
-    const currentUserBadge = document.getElementById("currentUserBadge");
-    const btnDabali = document.getElementById("btnDabali");
-    const btnCancelEdit = document.getElementById("btnCancelEdit");
-    const printModal = document.getElementById("printModal");
+    var lockScreen = document.getElementById("lockScreen");
+    var lockUser = document.getElementById("lockUser");
+    var lockPassword = document.getElementById("lockPassword");
+    var lockError = document.getElementById("lockError");
+    var mainApp = document.getElementById("mainApp");
+    var lockButton = document.getElementById("lockButton");
+    var currentUserBadge = document.getElementById("currentUserBadge");
+    var btnDabali = document.getElementById("btnDabali");
+    var btnCancelEdit = document.getElementById("btnCancelEdit");
+    var printModal = document.getElementById("printModal");
 
     function argadhuMaqaaTorbeeHarraa() {
-      return ["Dilbata", "Wixata", "Kibxata", "Roobii", "Kamisa", "Jimaata", "Sanbata"][new Date().getDay()];
+      var days = ["Dilbata", "Wixata", "Kibxata", "Roobii", "Kamisa", "Jimaata", "Sanbata"];
+      return days[new Date().getDay()];
     }
 
     async function saveCloudState() {
@@ -247,14 +248,14 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ fields: { payload: { stringValue: JSON.stringify(cloudState) } } })
         });
-      } catch (e) { console.warn("Online save error:", e); }
+      } catch (e) {}
     }
 
     async function loadCloudStateOnce() {
       try {
-        const res = await fetch(FIRESTORE_URL);
+        var res = await fetch(FIRESTORE_URL);
         if (res.ok) {
-          const data = await res.json();
+          var data = await res.json();
           if (data.fields && data.fields.payload && data.fields.payload.stringValue) {
             cloudState = Object.assign(cloudState, JSON.parse(data.fields.payload.stringValue));
             list = Array.isArray(cloudState.list) ? cloudState.list : [];
@@ -263,7 +264,7 @@
         }
       } catch (e) {}
       try {
-        const local = localStorage.getItem("ca_backup");
+        var local = localStorage.getItem("ca_backup");
         if (local) {
           cloudState = Object.assign(cloudState, JSON.parse(local));
           list = Array.isArray(cloudState.list) ? cloudState.list : [];
@@ -271,28 +272,28 @@
       } catch (e) {}
     }
 
-    setInterval(async () => {
+    setInterval(async function() {
       if (currentRole) {
-        const prevLen = JSON.stringify(cloudState);
+        var prev = JSON.stringify(cloudState);
         await loadCloudStateOnce();
-        if (JSON.stringify(cloudState) !== prevLen) agarsiisi();
+        if (JSON.stringify(cloudState) !== prev) agarsiisi();
       }
     }, 5000);
 
     async function hashPassword(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("amboo_salt_2026_" + text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("amboo_salt_2026_" + text));
+      return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
     }
 
     async function checkPassword(role, inputPass) {
-      const def = role === "superadmin" ? "1234" : "01";
-      const saved = role === "superadmin" ? cloudState.superadminHash : cloudState.hojjetaaHash;
+      var def = role === "superadmin" ? "1234" : "01";
+      var saved = role === "superadmin" ? cloudState.superadminHash : cloudState.hojjetaaHash;
       return !saved ? inputPass === def : (await hashPassword(inputPass)) === saved;
     }
 
     function maqaaFayyadamaa(role) { return role === "superadmin" ? "Eng. Chala" : "Eng. Humnesa"; }
-    function escapeHtml(v) { const d = document.createElement("div"); d.textContent = v == null ? "" : String(v); return d.innerHTML; }
-  </div>
+    function escapeHtml(v) { var d = document.createElement("div"); d.textContent = v == null ? "" : String(v); return d.innerHTML; }
+
     function qulqulleessiForm() {
       editingId = null;
       document.getElementById("raawwii").value = "";
@@ -303,25 +304,30 @@
     }
 
     async function dabali() {
-      const guyyaa = document.getElementById("guyyaa").value.trim();
-      const raawwii = document.getElementById("raawwii").value;
-      const gabatee = document.getElementById("gabatee").value.trim();
-      const qarshii = parseFloat(document.getElementById("qarshii").value);
+      var guyyaa = document.getElementById("guyyaa").value.trim();
+      var raawwii = document.getElementById("raawwii").value;
+      var gabatee = document.getElementById("gabatee").value.trim();
+      var qarshii = parseFloat(document.getElementById("qarshii").value);
       if (!guyyaa || !raawwii || !gabatee) return alert("Maaloo Guyyaa, Raawwii fi Gabatee guuti!");
       if (!Number.isFinite(qarshii) || qarshii < 0) return alert("Maaloo qarshii sirrii galchi!");
 
       if (editingId !== null) {
-        list = list.map(it => it.id === editingId ? Object.assign({}, it, { guyyaa, raawwii, gabatee, qarshii }) : it);
+        list = list.map(function(it) {
+          return it.id === editingId ? Object.assign({}, it, { guyyaa: guyyaa, raawwii: raawwii, gabatee: gabatee, qarshii: qarshii }) : it;
+        });
         await saveCloudState(); qulqulleessiForm(); agarsiisi();
         return alert("Sararri milkaa'inaan gulaalameera!");
       }
-      list.push({ id: Date.now(), guyyaa, raawwii, gabatee, qarshii, torbee: argadhuMaqaaTorbeeHarraa(), recordedBy: maqaaFayyadamaa(currentRole), deleteRequested: false, deleteReason: "" });
+      list.push({
+        id: Date.now(), guyyaa: guyyaa, raawwii: raawwii, gabatee: gabatee, qarshii: qarshii,
+        torbee: argadhuMaqaaTorbeeHarraa(), recordedBy: maqaaFayyadamaa(currentRole), deleteRequested: false, deleteReason: ""
+      });
       await saveCloudState(); qulqulleessiForm(); agarsiisi();
       document.getElementById("cuunfaaBox").scrollIntoView({ behavior: "smooth" });
     }
 
     function gulaali(id) {
-      const t = list.find(it => it.id === id);
+      var t = list.find(function(it) { return it.id === id; });
       if (!t) return;
       editingId = id;
       document.getElementById("guyyaa").value = t.guyyaa || "";
@@ -333,9 +339,11 @@
     }
 
     async function gaafadhuHaquu(id) {
-      const reason = prompt("Sababa sarara kana haquu barbaaddeef barreessi:");
+      var reason = prompt("Sababa sarara kana haquu barbaaddeef barreessi:");
       if (reason === null) return;
-      list = list.map(it => it.id === id ? Object.assign({}, it, { deleteRequested: true, deleteReason: reason.trim() || "Sababni hin barreeffamne" }) : it);
+      list = list.map(function(it) {
+        return it.id === id ? Object.assign({}, it, { deleteRequested: true, deleteReason: reason.trim() || "Sababni hin barreeffamne" }) : it;
+      });
       await saveCloudState(); agarsiisi();
       alert("Gaaffiin haquu gara Eng. Chala ergameera!");
     }
@@ -343,12 +351,12 @@
     async function haqiAdmin(id, skipPrompt) {
       if (currentRole !== "superadmin") return alert("Eng. Chala qofa!");
       if (!skipPrompt) {
-        const pass = prompt("Haqsuuf password Eng. Chala galchi:");
+        var pass = prompt("Haqsuuf password Eng. Chala galchi:");
         if (pass === null) return;
         if (!(await checkPassword("superadmin", pass))) return alert("Password dogoggoraa dha!");
       }
       if (confirm("Dhuguma haquu barbaaddaa?")) {
-        list = list.filter(it => it.id !== id);
+        list = list.filter(function(it) { return it.id !== id; });
         if (editingId === id) qulqulleessiForm();
         await saveCloudState(); agarsiisi();
       }
@@ -356,116 +364,68 @@
 
     async function kuffisiHaquu(id) {
       if (currentRole !== "superadmin") return;
-      list = list.map(it => it.id === id ? Object.assign({}, it, { deleteRequested: false, deleteReason: "" }) : it);
+      list = list.map(function(it) {
+        return it.id === id ? Object.assign({}, it, { deleteRequested: false, deleteReason: "" }) : it;
+      });
       await saveCloudState(); agarsiisi();
     }
-
     function agarsiisi() {
-      var body1 = document.getElementById("body1");
-      var body2 = document.getElementById("body2");
-      var pendingBox = document.getElementById("pendingBox");
-      var pendingBody = document.getElementById("pendingBody");
-      var passResetBox = document.getElementById("passResetBox");
-      var passResetMessage = document.getElementById("passResetMessage");
-      var waliiGalaa = 0;
-      var summary = {};
+      var body1 = document.getElementById("body1"), body2 = document.getElementById("body2");
+      var pendingBox = document.getElementById("pendingBox"), pendingBody = document.getElementById("pendingBody");
+      var passResetBox = document.getElementById("passResetBox"), passResetMessage = document.getElementById("passResetMessage");
+      var waliiGalaa = 0, summary = {};
       var search = document.getElementById("searchGabatee").value.trim().toLowerCase();
-      var filtered = list.filter(function(it) {
-        return String(it.gabatee || "").toLowerCase().indexOf(search) !== -1;
-      });
+      var filtered = list.filter(function(it) { return String(it.gabatee || "").toLowerCase().indexOf(search) !== -1; });
 
       if (currentRole === "superadmin" && (cloudState.passResetReq || cloudState.accountBlocked)) {
         passResetBox.style.display = "block";
-        passResetMessage.textContent = cloudState.accountBlocked
-          ? "Accountiin cufameera (Blocked). Banuuf 'Hayyami' tuqi."
-          : "Eng. Humnesa password deebisuu gaafateera.";
-      } else {
-        passResetBox.style.display = "none";
-      }
+        passResetMessage.textContent = cloudState.accountBlocked ? "Accountiin cufameera (Blocked). Banuuf 'Hayyami' tuqi." : "Eng. Humnesa password deebisuu gaafateera.";
+      } else passResetBox.style.display = "none";
 
       var pending = list.filter(function(it) { return it.deleteRequested; });
       if (currentRole === "superadmin" && pending.length > 0) {
-        pendingBox.style.display = "block";
-        pendingBody.innerHTML = "";
+        pendingBox.style.display = "block"; pendingBody.innerHTML = "";
         pending.forEach(function(it, idx) {
           var tr = document.createElement("tr");
-          tr.innerHTML =
-            "<td class='center'>" + (idx + 1) + "</td>" +
-            "<td>" + escapeHtml(it.guyyaa) + "</td>" +
-            "<td>" + escapeHtml(it.raawwii) + "</td>" +
-            "<td>" + escapeHtml(it.gabatee) + "</td>" +
-            "<td class='right'>" + (Number(it.qarshii) || 0).toLocaleString() + "</td>" +
-            "<td>" + escapeHtml(it.recordedBy || "Eng. Chala") + "</td>" +
-            "<td>" + escapeHtml(it.deleteReason) + "</td>" +
-            "<td class='center'>" +
-              "<button class='btn-del' onclick='window._appDel(" + it.id + ",true)'>Hayyami</button>" +
-              "<button class='btn-reject' onclick='window._appRej(" + it.id + ")'>Dhiisi</button>" +
-            "</td>";
+          tr.innerHTML = "<td class='center'>" + (idx + 1) + "</td><td>" + escapeHtml(it.guyyaa) + "</td><td>" + escapeHtml(it.raawwii) + "</td><td>" + escapeHtml(it.gabatee) + "</td><td class='right'>" + (Number(it.qarshii) || 0).toLocaleString() + "</td><td>" + escapeHtml(it.recordedBy || "Eng. Chala") + "</td><td>" + escapeHtml(it.deleteReason) + "</td><td class='center'><button class='btn-del' onclick='window._appDel(" + it.id + ",true)'>Hayyami</button><button class='btn-reject' onclick='window._appRej(" + it.id + ")'>Dhiisi</button></td>";
           pendingBody.appendChild(tr);
         });
-      } else {
-        pendingBox.style.display = "none";
-      }
+      } else pendingBox.style.display = "none";
 
       body1.innerHTML = "";
       filtered.forEach(function(it, idx) {
-        var q = Number(it.qarshii) || 0;
-        waliiGalaa += q;
+        var q = Number(it.qarshii) || 0; waliiGalaa += q;
         if (!summary[it.raawwii]) summary[it.raawwii] = { count: 0, money: 0 };
-        summary[it.raawwii].count++;
-        summary[it.raawwii].money += q;
-
+        summary[it.raawwii].count++; summary[it.raawwii].money += q;
         var act = "<button class='btn-edit' onclick='window._appEdit(" + it.id + ")'>Edit</button>";
         if (currentRole === "superadmin") {
           act += "<button class='btn-del' onclick='window._appDel(" + it.id + ",false)'>Haquu</button>";
         } else {
-          act += it.deleteRequested
-            ? "<span class='pending-badge'>Ergameera</span>"
-            : "<button class='btn-req' onclick='window._appReq(" + it.id + ")'>Haquuf Ergi</button>";
+          act += it.deleteRequested ? "<span class='pending-badge'>Ergameera</span>" : "<button class='btn-req' onclick='window._appReq(" + it.id + ")'>Haquuf Ergi</button>";
         }
-
         var tr = document.createElement("tr");
-        tr.innerHTML =
-          "<td class='center'>" + (idx + 1) + "</td>" +
-          "<td>" + escapeHtml(it.guyyaa) + "</td>" +
-          "<td>" + escapeHtml(it.raawwii) + "</td>" +
-          "<td>" + escapeHtml(it.gabatee) + "</td>" +
-          "<td class='right'>" + q.toLocaleString() + "</td>" +
-          "<td>" + escapeHtml(it.torbee) + "</td>" +
-          "<td><strong>" + escapeHtml(it.recordedBy || "Eng. Chala") + "</strong></td>" +
-          "<td class='center no-print'>" + act + "</td>";
+        tr.innerHTML = "<td class='center'>" + (idx + 1) + "</td><td>" + escapeHtml(it.guyyaa) + "</td><td>" + escapeHtml(it.raawwii) + "</td><td>" + escapeHtml(it.gabatee) + "</td><td class='right'>" + q.toLocaleString() + "</td><td>" + escapeHtml(it.torbee) + "</td><td><strong>" + escapeHtml(it.recordedBy || "Eng. Chala") + "</strong></td><td class='center no-print'>" + act + "</td>";
         body1.appendChild(tr);
       });
 
       body2.innerHTML = "";
-      var sCount = 0;
-      var sMoney = 0;
-      var num = 1;
+      var sCount = 0, sMoney = 0, num = 1;
       Object.keys(summary).forEach(function(k) {
-        sCount += summary[k].count;
-        sMoney += summary[k].money;
+        sCount += summary[k].count; sMoney += summary[k].money;
         var tr = document.createElement("tr");
-        tr.innerHTML =
-          "<td class='center'>" + (num++) + "</td>" +
-          "<td>" + escapeHtml(k) + "</td>" +
-          "<td class='center'>" + summary[k].count + "</td>" +
-          "<td class='right'>" + summary[k].money.toLocaleString() + "</td>";
+        tr.innerHTML = "<td class='center'>" + (num++) + "</td><td>" + escapeHtml(k) + "</td><td class='center'>" + summary[k].count + "</td><td class='right'>" + summary[k].money.toLocaleString() + "</td>";
         body2.appendChild(tr);
       });
-
       document.getElementById("waliiGalaa").textContent = waliiGalaa.toLocaleString();
       document.getElementById("cuunfaaCount").textContent = sCount;
       document.getElementById("cuunfaaMoney").textContent = sMoney.toLocaleString();
     }
 
-
-    }
-
     window._appEdit = gulaali; window._appDel = haqiAdmin; window._appRej = kuffisiHaquu; window._appReq = gaafadhuHaquu;
     function addaBaasiUser(t) {
-      const u = String(t || "").trim().toLowerCase();
-      if (["eng. chala", "eng.chala", "chala", "admin"].includes(u)) return "superadmin";
-      if (["eng. humnesa", "eng.humnesa", "humnesa", "01"].includes(u)) return "hojjetaa";
+      var u = String(t || "").trim().toLowerCase();
+      if (u === "eng. chala" || u === "eng.chala" || u === "chala" || u === "admin") return "superadmin";
+      if (u === "eng. humnesa" || u === "eng.humnesa" || u === "humnesa" || u === "01") return "hojjetaa";
       return null;
     }
 
@@ -495,7 +455,7 @@
     }
 
     async function baniFuula() {
-      const role = addaBaasiUser(lockUser.value) || (lockPassword.value === "01" ? "hojjetaa" : lockPassword.value === "1234" ? "superadmin" : null);
+      var role = addaBaasiUser(lockUser.value) || (lockPassword.value === "01" ? "hojjetaa" : lockPassword.value === "1234" ? "superadmin" : null);
       if (!role) { lockError.textContent = "User sirrii galchi (Eng. Chala ykn Eng. Humnesa)!"; return; }
       if (cloudState.accountBlocked && role !== "superadmin") { lockError.textContent = "ACCOUNT BLOCKED!"; return; }
 
@@ -508,28 +468,27 @@
         mainApp.style.display = "block";
         sessionStorage.setItem("amboo_role", currentRole);
         agarsiisi(); deebisiTimer();
-        loadCloudStateOnce().then(() => agarsiisi());
+        loadCloudStateOnce().then(function() { agarsiisi(); });
       } else {
         failedAttempts++;
         if (failedAttempts >= 3) { cloudState.accountBlocked = true; await saveCloudState(); lockError.textContent = "ACCOUNT BLOCKED!"; }
         else lockError.textContent = "Password dogoggoraa! Yaalii hafe: " + (3 - failedAttempts);
       }
     }
-
     async function changePassword() {
-      const role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("User galchi (Eng. Chala ykn Eng. Humnesa):"));
+      var role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("User galchi (Eng. Chala ykn Eng. Humnesa):"));
       if (!role) return;
-      const cur = prompt("Password ammaa galchi:");
+      var cur = prompt("Password ammaa galchi:");
       if (!cur || !(await checkPassword(role, cur))) return alert("Password dogoggoraa dha!");
-      const np = (prompt("Password haaraa galchi:") || "").trim();
+      var np = (prompt("Password haaraa galchi:") || "").trim();
       if (!np || np !== (prompt("Irra deebi'ii mirkaneessi:") || "").trim()) return alert("Wal hin simne!");
-      const h = await hashPassword(np);
+      var h = await hashPassword(np);
       if (role === "superadmin") cloudState.superadminHash = h; else cloudState.hojjetaaHash = h;
       await saveCloudState(); lockError.style.color = "#006622"; lockError.textContent = "Password jijjiirameera!";
     }
 
     async function forgotPassword() {
-      const role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("User galchi (Eng. Chala ykn Eng. Humnesa):"));
+      var role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("User galchi (Eng. Chala ykn Eng. Humnesa):"));
       if (!role) return;
       if (role === "hojjetaa") { cloudState.passResetReq = true; await saveCloudState(); return alert("Gaaffiin gara Eng. Chala ergameera!"); }
       if ((prompt("Koodii nageenyaa (CHALA2026) galchi:") || "").trim() !== "CHALA2026") return alert("Dogoggora!");
@@ -539,9 +498,11 @@
 
     function exportToExcel() {
       if (!list.length) return alert("Daataan hin jiru!");
-      let csv = ["Lakk,Guyyaa,Raawwii,Gabatee,Qarshii,Maqaa Torbee,Kan Galmeesse"];
-      list.forEach((it, i) => csv.push(`${i+1},"${it.guyyaa}","${it.raawwii}","${it.gabatee}",${it.qarshii},"${it.torbee}","${it.recordedBy}"`));
-      const a = document.createElement("a");
+      var csv = ["Lakk,Guyyaa,Raawwii,Gabatee,Qarshii,Maqaa Torbee,Kan Galmeesse"];
+      list.forEach(function(it, i) {
+        csv.push((i + 1) + ',"' + it.guyyaa + '","' + it.raawwii + '","' + it.gabatee + '",' + it.qarshii + ',"' + it.torbee + '","' + it.recordedBy + '"');
+      });
+      var a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv.join("\n")], { type: "text/csv;charset=utf-8;" }));
       a.download = "CA_System_Gabaasa.csv"; a.click();
     }
@@ -550,7 +511,7 @@
       printModal.classList.remove("show");
       document.body.classList.remove("print-only-main", "print-only-summary");
       if (mode) document.body.classList.add(mode);
-      setTimeout(() => { window.print(); document.body.classList.remove("print-only-main", "print-only-summary"); }, 150);
+      setTimeout(function() { window.print(); document.body.classList.remove("print-only-main", "print-only-summary"); }, 150);
     }
 
     btnDabali.onclick = dabali; btnCancelEdit.onclick = qulqulleessiForm;
@@ -558,26 +519,26 @@
     lockButton.onclick = baniFuula;
     document.getElementById("changePassword").onclick = changePassword;
     document.getElementById("forgotPassword").onclick = forgotPassword;
-    document.getElementById("logoutButton").onclick = () => { if (confirm("Logout?")) loginScreen(); };
+    document.getElementById("logoutButton").onclick = function() { if (confirm("Logout?")) loginScreen(); };
     document.getElementById("btnExcel").onclick = exportToExcel;
-    document.getElementById("btnPrint").onclick = () => printModal.classList.add("show");
-    document.getElementById("btnPrintMainOnly").onclick = () => triggerPrint("print-only-main");
-    document.getElementById("btnPrintSummaryOnly").onclick = () => triggerPrint("print-only-summary");
-    document.getElementById("btnClosePrintModal").onclick = () => printModal.classList.remove("show");
-    document.getElementById("btnShare").onclick = async () => {
-      const txt = `CA System - Ida'ama: ${document.getElementById("waliiGalaa").textContent} ETB`;
+    document.getElementById("btnPrint").onclick = function() { printModal.classList.add("show"); };
+    document.getElementById("btnPrintMainOnly").onclick = function() { triggerPrint("print-only-main"); };
+    document.getElementById("btnPrintSummaryOnly").onclick = function() { triggerPrint("print-only-summary"); };
+    document.getElementById("btnClosePrintModal").onclick = function() { printModal.classList.remove("show"); };
+    document.getElementById("btnShare").onclick = async function() {
+      var txt = "CA System - Ida'ama: " + document.getElementById("waliiGalaa").textContent + " ETB";
       if (navigator.share) navigator.share({ title: "CA System", text: txt });
       else { await navigator.clipboard.writeText(txt); alert("Copy ta'eera!"); }
     };
-    document.getElementById("btnRefresh").onclick = async () => { await loadCloudStateOnce(); agarsiisi(); alert("Haaromfameera!"); };
-    document.getElementById("btnApprovePassReset").onclick = async () => { cloudState.hojjetaaHash = null; cloudState.passResetReq = false; cloudState.accountBlocked = false; await saveCloudState(); agarsiisi(); alert("Banameera (01)!"); };
-    document.getElementById("btnDismissPassReset").onclick = async () => { cloudState.passResetReq = false; await saveCloudState(); agarsiisi(); };
-    lockPassword.onkeydown = e => { if (e.key === "Enter") baniFuula(); };
-    ["mousemove", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, deebisiTimer));
+    document.getElementById("btnRefresh").onclick = async function() { await loadCloudStateOnce(); agarsiisi(); alert("Haaromfameera!"); };
+    document.getElementById("btnApprovePassReset").onclick = async function() { cloudState.hojjetaaHash = null; cloudState.passResetReq = false; cloudState.accountBlocked = false; await saveCloudState(); agarsiisi(); alert("Banameera (01)!"); };
+    document.getElementById("btnDismissPassReset").onclick = async function() { cloudState.passResetReq = false; await saveCloudState(); agarsiisi(); };
+    lockPassword.onkeydown = function(e) { if (e.key === "Enter") baniFuula(); };
+    ["mousemove", "keydown", "touchstart"].forEach(function(ev) { document.addEventListener(ev, deebisiTimer); });
 
-    (async () => {
+    (async function() {
       await loadCloudStateOnce();
-      const saved = sessionStorage.getItem("amboo_role");
+      var saved = sessionStorage.getItem("amboo_role");
       if (saved === "superadmin" || saved === "hojjetaa") {
         currentRole = saved; currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
         lockScreen.classList.add("hidden"); mainApp.style.display = "block"; agarsiisi(); deebisiTimer();
