@@ -49,7 +49,7 @@
       border: 1px solid #00b050;
     }
     h3.sub-title { margin-top: 0; color: #006622; border-bottom: 2px solid #00b050; padding-bottom: 5px; }
-    .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .field { display: flex; flex-direction: column; min-width: 0; }
     .toolbar {
       display: flex;
@@ -94,7 +94,7 @@
     .center { text-align: center; }
     .total { background: #e8f5e9; font-weight: bold; font-size: 15px; }
     .table-wrap, #cuunfaaBox { overflow-x: auto; }
-    .table-wrap > table { min-width: 780px; }
+    .table-wrap > table { min-width: 700px; }
     #cuunfaaBox table { min-width: 420px; }
     #lockScreen {
       position: fixed;
@@ -260,10 +260,6 @@
             <input type="number" id="qarshii" min="0" step="0.01" placeholder="1800">
           </div>
           <div class="field">
-            <label for="ogeessa">Ogeessa Raawwatee</label>
-            <input type="text" id="ogeessa" placeholder="Caalaa">
-          </div>
-          <div class="field">
             <label for="torbee">Maqaa Torbee</label>
             <select id="torbee">
               <option value="">Filadhu...</option>
@@ -302,7 +298,7 @@
               <th>Raawwii</th>
               <th>Gabatee</th>
               <th>Qarshii</th>
-              <th>Ogeessa</th>
+              <th>Kan Galmeesse</th>
               <th>Sababa / Haala</th>
               <th>Murtii Super Admin</th>
             </tr>
@@ -334,7 +330,6 @@
             <th>Raawwii</th>
             <th>Gabatee</th>
             <th>Qarshii</th>
-            <th>Ogeessa Raawwatee</th>
             <th>Maqaa Torbee</th>
             <th>Kan Galmeesse</th>
             <th class="no-print">Haala / Gocha</th>
@@ -345,7 +340,7 @@
           <tr class="total">
             <td colspan="4" class="right">Ida'ama Waliigalaa:</td>
             <td id="waliiGalaa" class="right">0</td>
-            <td colspan="4"></td>
+            <td colspan="3"></td>
           </tr>
         </tfoot>
       </table>
@@ -405,7 +400,6 @@
       var btnDabali = document.getElementById("btnDabali");
       var btnCancelEdit = document.getElementById("btnCancelEdit");
 
-      // Suuraa Konkolaataa Bareedaa (Backside & Download)
       var CAR_SVG =
         "<svg xmlns='http://w3.org' viewBox='0 0 1280 720'>" +
         "<defs>" +
@@ -435,7 +429,6 @@
       var CAR_DATA_URL = "data:image/svg+xml;utf8," + encodeURIComponent(CAR_SVG);
       lockScreen.style.backgroundImage = "linear-gradient(135deg, rgba(4, 20, 12, 0.72), rgba(0, 45, 20, 0.68)), url(\"" + CAR_DATA_URL + "\")";
 
-      // Eegumsa Anti-Hack
       document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
       document.addEventListener("keydown", function(e) {
         if (
@@ -494,7 +487,6 @@
         document.getElementById("raawwii").value = "";
         document.getElementById("gabatee").value = "";
         document.getElementById("qarshii").value = "";
-        document.getElementById("ogeessa").value = "";
         document.getElementById("torbee").value = "";
         btnDabali.textContent = "+ Gabateetti Dabali & Save";
         btnCancelEdit.style.display = "none";
@@ -505,7 +497,6 @@
         var raawwii = document.getElementById("raawwii").value;
         var gabatee = document.getElementById("gabatee").value.trim();
         var qarshii = parseFloat(document.getElementById("qarshii").value);
-        var ogeessa = document.getElementById("ogeessa").value.trim();
         var torbee = document.getElementById("torbee").value;
         var recorderName = maqaaFayyadamaa(currentRole);
 
@@ -527,7 +518,6 @@
                 raawwii: raawwii,
                 gabatee: gabatee,
                 qarshii: qarshii,
-                ogeessa: ogeessa,
                 torbee: torbee,
                 recordedBy: item.recordedBy || recorderName,
                 deleteRequested: item.deleteRequested || false,
@@ -549,7 +539,6 @@
           raawwii: raawwii,
           gabatee: gabatee,
           qarshii: qarshii,
-          ogeessa: ogeessa,
           torbee: torbee,
           recordedBy: recorderName,
           deleteRequested: false,
@@ -569,7 +558,6 @@
         document.getElementById("raawwii").value = target.raawwii || "";
         document.getElementById("gabatee").value = target.gabatee || "";
         document.getElementById("qarshii").value = target.qarshii;
-        document.getElementById("ogeessa").value = target.ogeessa || "";
         document.getElementById("torbee").value = target.torbee || "";
         btnDabali.textContent = "Gulaali & Save (Update)";
         btnCancelEdit.style.display = "inline-block";
@@ -644,7 +632,6 @@
           return String(item.gabatee || "").toLowerCase().includes(searchTerm);
         });
 
-        // Gaaffii Password Deebisuu / Block Banuu (Eng. Chala qofaaf)
         var hasPassReq = false;
         var isBlocked = false;
         try {
@@ -661,7 +648,6 @@
           passResetBox.style.display = "none";
         }
 
-        // Gaaffii Haquu Eng. Humnesa irraa ergame (Eng. Chala qofaaf)
         var pendingItems = list.filter(function(item) { return item.deleteRequested; });
         if (currentRole === "superadmin" && pendingItems.length > 0) {
           pendingBox.style.display = "block";
@@ -674,7 +660,7 @@
               "<td>" + escapeHtml(item.raawwii) + "</td>" +
               "<td>" + escapeHtml(item.gabatee) + "</td>" +
               "<td class=\"right\">" + (Number(item.qarshii) || 0).toLocaleString() + "</td>" +
-              "<td>" + escapeHtml(item.ogeessa) + "</td>" +
+              "<td>" + escapeHtml(item.recordedBy || "Eng. Chala") + "</td>" +
               "<td>" + escapeHtml(item.deleteReason || "Gaaffii haquu") + "</td>" +
               "<td class=\"center\">" +
                 "<button type=\"button\" class=\"btn-del btn-approve-del\" data-id=\"" + item.id + "\">Hayyami &amp; Haqi</button>" +
@@ -723,7 +709,6 @@
             "<td>" + escapeHtml(item.raawwii) + "</td>" +
             "<td>" + escapeHtml(item.gabatee) + "</td>" +
             "<td class=\"right\">" + qarshii.toLocaleString() + "</td>" +
-            "<td>" + escapeHtml(item.ogeessa) + "</td>" +
             "<td>" + escapeHtml(item.torbee) + "</td>" +
             "<td><strong>" + escapeHtml(item.recordedBy || "Eng. Chala") + "</strong></td>" +
             "<td class=\"center no-print\">" + actionCell + "</td>";
@@ -1015,7 +1000,7 @@
         }
 
         var csvRows = [];
-        csvRows.push(["Lakk", "Guyyaa", "Raawwii", "Gabatee", "Qarshii", "Ogeessa Raawwatee", "Maqaa Torbee", "Kan Galmeesse"].join(","));
+        csvRows.push(["Lakk", "Guyyaa", "Raawwii", "Gabatee", "Qarshii", "Maqaa Torbee", "Kan Galmeesse"].join(","));
 
         var waliiGalaa = 0;
         var summary = {};
@@ -1033,14 +1018,13 @@
             '"' + String(item.raawwii || "").replace(/"/g, '""') + '"',
             '"' + String(item.gabatee || "").replace(/"/g, '""') + '"',
             qarshii,
-            '"' + String(item.ogeessa || "").replace(/"/g, '""') + '"',
             '"' + String(item.torbee || "").replace(/"/g, '""') + '"',
             '"' + String(item.recordedBy || "Eng. Chala").replace(/"/g, '""') + '"'
           ];
           csvRows.push(row.join(","));
         });
 
-        csvRows.push(["", "", "", "Ida'ama Waliigalaa:", waliiGalaa, "", "", ""].join(","));
+        csvRows.push(["", "", "", "Ida'ama Waliigalaa:", waliiGalaa, "", ""].join(","));
         csvRows.push("");
         csvRows.push(["Cuunfaa Ida'ama Waliigalaa (Gosa Raawwiitiin)"].join(","));
         csvRows.push(["Lakk", "Gosa Raawwii", "Baay'ina Hojii", "Ida'ama Qarshii"].join(","));
