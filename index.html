@@ -361,52 +361,103 @@
     }
 
     function agarsiisi() {
-      const body1 = document.getElementById("body1"), body2 = document.getElementById("body2");
-      const pendingBox = document.getElementById("pendingBox"), pendingBody = document.getElementById("pendingBody");
-      const passResetBox = document.getElementById("passResetBox"), passResetMessage = document.getElementById("passResetMessage");
-      let waliiGalaa = 0, summary = {};
-      const search = document.getElementById("searchGabatee").value.trim().toLowerCase();
-      const filtered = list.filter(it => String(it.gabatee || "").toLowerCase().includes(search));
+      var body1 = document.getElementById("body1");
+      var body2 = document.getElementById("body2");
+      var pendingBox = document.getElementById("pendingBox");
+      var pendingBody = document.getElementById("pendingBody");
+      var passResetBox = document.getElementById("passResetBox");
+      var passResetMessage = document.getElementById("passResetMessage");
+      var waliiGalaa = 0;
+      var summary = {};
+      var search = document.getElementById("searchGabatee").value.trim().toLowerCase();
+      var filtered = list.filter(function(it) {
+        return String(it.gabatee || "").toLowerCase().indexOf(search) !== -1;
+      });
 
       if (currentRole === "superadmin" && (cloudState.passResetReq || cloudState.accountBlocked)) {
         passResetBox.style.display = "block";
-        passResetMessage.textContent = cloudState.accountBlocked ? "Accountiin cufameera (Blocked). Banuuf 'Hayyami' tuqi." : "Eng. Humnesa password deebisuu gaafateera.";
-      } else { passResetBox.style.display = "none"; }
+        passResetMessage.textContent = cloudState.accountBlocked
+          ? "Accountiin cufameera (Blocked). Banuuf 'Hayyami' tuqi."
+          : "Eng. Humnesa password deebisuu gaafateera.";
+      } else {
+        passResetBox.style.display = "none";
+      }
 
-      const pending = list.filter(it => it.deleteRequested);
+      var pending = list.filter(function(it) { return it.deleteRequested; });
       if (currentRole === "superadmin" && pending.length > 0) {
-        pendingBox.style.display = "block"; pendingBody.innerHTML = "";
-        pending.forEach((it, idx) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td class="center">${idx + 1}</td><td>${escapeHtml(it.guyyaa)}</td><td>${escapeHtml(it.raawwii)}</td><td>${escapeHtml(it.gabatee)}</td><td class="right">${(Number(it.qarshii)||0).toLocaleString()}</td><td>${escapeHtml(it.recordedBy||"Eng. Chala")}</td><td>${escapeHtml(it.deleteReason)}</td><td class="center"><button class="btn-del" onclick="window._appDel(${it.id},true)">Hayyami</button><button class="btn-reject" onclick="window._appRej(${it.id})">Dhiisi</button></td>`;
+        pendingBox.style.display = "block";
+        pendingBody.innerHTML = "";
+        pending.forEach(function(it, idx) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td class='center'>" + (idx + 1) + "</td>" +
+            "<td>" + escapeHtml(it.guyyaa) + "</td>" +
+            "<td>" + escapeHtml(it.raawwii) + "</td>" +
+            "<td>" + escapeHtml(it.gabatee) + "</td>" +
+            "<td class='right'>" + (Number(it.qarshii) || 0).toLocaleString() + "</td>" +
+            "<td>" + escapeHtml(it.recordedBy || "Eng. Chala") + "</td>" +
+            "<td>" + escapeHtml(it.deleteReason) + "</td>" +
+            "<td class='center'>" +
+              "<button class='btn-del' onclick='window._appDel(" + it.id + ",true)'>Hayyami</button>" +
+              "<button class='btn-reject' onclick='window._appRej(" + it.id + ")'>Dhiisi</button>" +
+            "</td>";
           pendingBody.appendChild(tr);
         });
-      } else { pendingBox.style.display = "none"; }
+      } else {
+        pendingBox.style.display = "none";
+      }
 
       body1.innerHTML = "";
-      filtered.forEach((it, idx) => {
-        const q = Number(it.qarshii) || 0; waliiGalaa += q;
+      filtered.forEach(function(it, idx) {
+        var q = Number(it.qarshii) || 0;
+        waliiGalaa += q;
         if (!summary[it.raawwii]) summary[it.raawwii] = { count: 0, money: 0 };
-        summary[it.raawwii].count++; summary[it.raawwii].money += q;
-        let act = `<button class="btn-edit" onclick="window._appEdit(${it.id})">Edit</button>`;
-        act += currentRole === "superadmin" ? `<button class="btn-del" onclick="window._appDel(${it.id},false)">Haquu</button>` : (it.deleteRequested ? `<span class="pending-badge">Ergameera</span>` : `<button class="btn-req" onclick="window._appReq(${it.id})">Haquuf Ergi</button>`);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td class="center">${idx + 1}</td><td>${escapeHtml(it.guyyaa)}</td><td>${escapeHtml(it.raawwii)}</td><td>${escapeHtml(it.gabatee)}</td><td class="right">${q.toLocaleString()}</td><td>${escapeHtml(it.torbee)}</td><td><strong>${escapeHtml(it.recordedBy||"Eng. Chala")}</strong></td><td class="center no-print">${act}</td>`;
+        summary[it.raawwii].count++;
+        summary[it.raawwii].money += q;
+
+        var act = "<button class='btn-edit' onclick='window._appEdit(" + it.id + ")'>Edit</button>";
+        if (currentRole === "superadmin") {
+          act += "<button class='btn-del' onclick='window._appDel(" + it.id + ",false)'>Haquu</button>";
+        } else {
+          act += it.deleteRequested
+            ? "<span class='pending-badge'>Ergameera</span>"
+            : "<button class='btn-req' onclick='window._appReq(" + it.id + ")'>Haquuf Ergi</button>";
+        }
+
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td class='center'>" + (idx + 1) + "</td>" +
+          "<td>" + escapeHtml(it.guyyaa) + "</td>" +
+          "<td>" + escapeHtml(it.raawwii) + "</td>" +
+          "<td>" + escapeHtml(it.gabatee) + "</td>" +
+          "<td class='right'>" + q.toLocaleString() + "</td>" +
+          "<td>" + escapeHtml(it.torbee) + "</td>" +
+          "<td><strong>" + escapeHtml(it.recordedBy || "Eng. Chala") + "</strong></td>" +
+          "<td class='center no-print'>" + act + "</td>";
         body1.appendChild(tr);
       });
 
       body2.innerHTML = "";
-      let sCount = 0, sMoney = 0, num = 1;
-      Object.keys(summary).forEach(k => {
-        sCount += summary[k].count; sMoney += summary[k].money;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td class="center">${num++}</td><td>${escapeHtml(k)}</td><td class="center">${summary[k].count}</td><td class="right">${summary[k].money.toLocaleString()}</td>`;
+      var sCount = 0;
+      var sMoney = 0;
+      var num = 1;
+      Object.keys(summary).forEach(function(k) {
+        sCount += summary[k].count;
+        sMoney += summary[k].money;
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td class='center'>" + (num++) + "</td>" +
+          "<td>" + escapeHtml(k) + "</td>" +
+          "<td class='center'>" + summary[k].count + "</td>" +
+          "<td class='right'>" + summary[k].money.toLocaleString() + "</td>";
         body2.appendChild(tr);
       });
+
       document.getElementById("waliiGalaa").textContent = waliiGalaa.toLocaleString();
       document.getElementById("cuunfaaCount").textContent = sCount;
       document.getElementById("cuunfaaMoney").textContent = sMoney.toLocaleString();
     }
+
 
     }
 
