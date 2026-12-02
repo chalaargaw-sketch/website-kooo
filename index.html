@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>CA System</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -49,7 +50,7 @@
       position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px;
       background-color: #7b2cbf;
       background-image: linear-gradient(rgba(15, 5, 12, 0.25), rgba(15, 5, 12, 0.35)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1280 720'%3E%3Cdefs%3E%3ClinearGradient id='wall' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7b2d9'/%3E%3Cstop offset='65%25' stop-color='%23d65a9a'/%3E%3Cstop offset='100%25' stop-color='%238c1d58'/%3E%3C/linearGradient%3E%3ClinearGradient id='floor' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23c42b7c'/%3E%3Cstop offset='100%25' stop-color='%234a082b'/%3E%3C/linearGradient%3E%3ClinearGradient id='pinkCar' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3a6c8'/%3E%3Cstop offset='50%25' stop-color='%23c96b9b'/%3E%3Cstop offset='100%25' stop-color='%236e284c'/%3E%3C/linearGradient%3E%3ClinearGradient id='blueCar' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2372a1b8'/%3E%3Cstop offset='100%25' stop-color='%23294c60'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='480' fill='url(%23wall)'/%3E%3Crect y='480' width='1280' height='240' fill='url(%23floor)'/%3E%3Cpath d='M-40 330 L180 345 Q240 355 255 410 L255 460 L-40 460 Z' fill='url(%23blueCar)'/%3E%3Cpath d='M-40 295 L80 295 L155 342 L-40 340 Z' fill='%231a2630'/%3E%3Cellipse cx='40' cy='460' rx='42' ry='62' fill='%23111' stroke='%23999' stroke-width='5'/%3E%3Cellipse cx='680' cy='565' rx='520' ry='28' fill='%231a020e' opacity='0.75'/%3E%3Cpath d='M160 415 Q175 375 235 370 L660 355 Q820 295 1040 295 L1280 300 L1280 535 L165 535 Z' fill='url(%23pinkCar)' stroke='%23ffd6ea' stroke-width='2'/%3E%3Cpath d='M685 355 Q830 305 1035 305 L1280 310 L1280 365 L685 365 Z' fill='%231c1218'/%3E%3Crect x='172' y='415' width='155' height='95' rx='6' fill='%23b55888' stroke='%23e89ac2' stroke-width='2'/%3E%3Crect x='335' y='412' width='140' height='8' fill='%23ffffff'/%3E%3Crect x='345' y='495' width='125' height='6' fill='%23ffffff'/%3E%3Cpath d='M150 532 L345 532 L365 505 L445 505 L465 532 L1280 532' fill='none' stroke='%23f5e6c8' stroke-width='5'/%3E%3Ccircle cx='660' cy='505' r='82' fill='%23121212' stroke='%23444' stroke-width='6'/%3E%3Ccircle cx='660' cy='505' r='58' fill='%23222' stroke='%23ddd' stroke-width='4'/%3E%3Ccircle cx='660' cy='505' r='16' fill='%23111' stroke='%23ccc' stroke-width='3'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1280 720'%3E%3Cdefs%3E%3ClinearGradient id='wall' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7b2d9'/%3E%3Cstop offset='65%25' stop-color='%23d65a9a'/%3E%3Cstop offset='100%25' stop-color='%238c1d58'/%3E%3C/linearGradient%3E%3ClinearGradient id='floor' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23c42b7c'/%3E%3Cstop offset='100%25' stop-color='%234a082b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1280' height='480' fill='url(%23wall)'/%3E%3Crect y='480' width='1280' height='240' fill='url(%23floor)'/%3E%3C/svg%3E");
       background-size: cover; background-position: center;
     }
     #lockScreen.hidden { display: none !important; }
@@ -123,8 +124,8 @@
       <div class="form-box">
         <div class="grid">
           <div class="field">
-            <label for="guyyaa">Guyyaa</label>
-            <input type="text" id="guyyaa" placeholder="15/03/2019">
+            <label for="guyyaa">Guyyaa (Akka Lakkoofsa Itoophiyaatti)</label>
+            <input type="text" id="guyyaa" placeholder="23/03/2019">
           </div>
           <div class="field">
             <label for="raawwii">Raawwii</label>
@@ -216,9 +217,7 @@
     </div>
   </div>
   <script>
-    var PROJECT_ID = "website-kooo";
-    var API_KEY = "AIzaSyAQJYtbIyFFWDb0cgygujagc_zTBWeI_aE";
-        var FIRESTORE_URL = "https://googleapis.com" + PROJECT_ID + "/databases/(default)/documents/ca_system/amboo_main_state?updateMask.fieldPaths=payload&key=" + API_KEY;
+    var DB_URL = "https://" + "website-kooo-default-rtdb" + "://";
 
     var cloudState = { list: [], superadminHash: null, hojjetaaHash: null, accountBlocked: false, passResetReq: false };
     var list = [], currentRole = null, editingId = null, inactivityTimer = null, failedAttempts = 0;
@@ -234,6 +233,21 @@
     var btnCancelEdit = document.getElementById("btnCancelEdit");
     var printModal = document.getElementById("printModal");
 
+    function argadhuGuyyaaItoophiyaaHarraa() {
+      var now = new Date();
+      var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+      var a = Math.floor((14 - m) / 12);
+      var yy = y + 4800 - a;
+      var mm = m + 12 * a - 3;
+      var jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+      var r = (jdn - 1723856) % 1461;
+      var n = (r % 365) + 365 * Math.floor(r / 1460);
+      var ethYear = 4 * Math.floor((jdn - 1723856) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460);
+      var ethMonth = Math.floor(n / 30) + 1;
+      var ethDay = (n % 30) + 1;
+      return String(ethDay).padStart(2, "0") + "/" + String(ethMonth).padStart(2, "0") + "/" + ethYear;
+    }
+
     function argadhuMaqaaTorbeeHarraa() {
       var days = ["Dilbata", "Wixata", "Kibxata", "Roobii", "Kamisa", "Jimaata", "Sanbata"];
       return days[new Date().getDay()];
@@ -243,22 +257,26 @@
       cloudState.list = list;
       try { localStorage.setItem("ca_backup", JSON.stringify(cloudState)); } catch (e) {}
       try {
-        await fetch(FIRESTORE_URL, {
-          method: "PATCH",
+        var res = await fetch(DB_URL, {
+          method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fields: { payload: { stringValue: JSON.stringify(cloudState) } } })
+          body: JSON.stringify(cloudState)
         });
-      } catch (e) {}
+        if (!res.ok) alert("Online Save hin taane! Realtime Database Rules mirkaneessi.");
+      } catch (e) {
+        alert("Intarneetiin hin jiru! Daataan yeroof bilbila kana irra olkaa'ameera.");
+      }
     }
 
     async function loadCloudStateOnce() {
       try {
-        var res = await fetch(FIRESTORE_URL);
+        var res = await fetch(DB_URL + "?t=" + Date.now());
         if (res.ok) {
           var data = await res.json();
-          if (data.fields && data.fields.payload && data.fields.payload.stringValue) {
-            cloudState = Object.assign(cloudState, JSON.parse(data.fields.payload.stringValue));
-            list = Array.isArray(cloudState.list) ? cloudState.list : [];
+          if (data && Array.isArray(data.list)) {
+            cloudState = Object.assign(cloudState, data);
+            list = cloudState.list;
+            try { localStorage.setItem("ca_backup", JSON.stringify(cloudState)); } catch (e) {}
             return;
           }
         }
@@ -266,19 +284,21 @@
       try {
         var local = localStorage.getItem("ca_backup");
         if (local) {
-          cloudState = Object.assign(cloudState, JSON.parse(local));
+          var parsed = JSON.parse(local);
+          cloudState = Object.assign(cloudState, parsed);
           list = Array.isArray(cloudState.list) ? cloudState.list : [];
+          if (list.length > 0) saveCloudState();
         }
       } catch (e) {}
     }
 
     setInterval(async function() {
       if (currentRole) {
-        var prev = JSON.stringify(cloudState);
+        var prev = JSON.stringify(list);
         await loadCloudStateOnce();
-        if (JSON.stringify(cloudState) !== prev) agarsiisi();
+        if (JSON.stringify(list) !== prev) agarsiisi();
       }
-    }, 5000);
+    }, 3000);
 
     async function hashPassword(text) {
       var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("amboo_salt_2026_" + text));
@@ -296,6 +316,7 @@
 
     function qulqulleessiForm() {
       editingId = null;
+      document.getElementById("guyyaa").value = argadhuGuyyaaItoophiyaaHarraa();
       document.getElementById("raawwii").value = "";
       document.getElementById("gabatee").value = "";
       document.getElementById("qarshii").value = "";
@@ -304,11 +325,11 @@
     }
 
     async function dabali() {
-      var guyyaa = document.getElementById("guyyaa").value.trim();
+      var guyyaa = document.getElementById("guyyaa").value.trim() || argadhuGuyyaaItoophiyaaHarraa();
       var raawwii = document.getElementById("raawwii").value;
       var gabatee = document.getElementById("gabatee").value.trim();
       var qarshii = parseFloat(document.getElementById("qarshii").value);
-      if (!guyyaa || !raawwii || !gabatee) return alert("Maaloo Guyyaa, Raawwii fi Gabatee guuti!");
+      if (!raawwii || !gabatee) return alert("Maaloo Raawwii fi Gabatee guuti!");
       if (!Number.isFinite(qarshii) || qarshii < 0) return alert("Maaloo qarshii sirrii galchi!");
 
       if (editingId !== null) {
@@ -330,7 +351,7 @@
       var t = list.find(function(it) { return it.id === id; });
       if (!t) return;
       editingId = id;
-      document.getElementById("guyyaa").value = t.guyyaa || "";
+      document.getElementById("guyyaa").value = t.guyyaa || argadhuGuyyaaItoophiyaaHarraa();
       document.getElementById("raawwii").value = t.raawwii || "";
       document.getElementById("gabatee").value = t.gabatee || "";
       document.getElementById("qarshii").value = t.qarshii;
@@ -466,6 +487,7 @@
         lockScreen.classList.add("hidden");
         currentUserBadge.textContent = "User: " + maqaaFayyadamaa(currentRole);
         mainApp.style.display = "block";
+        document.getElementById("guyyaa").value = argadhuGuyyaaItoophiyaaHarraa();
         sessionStorage.setItem("amboo_role", currentRole);
         agarsiisi(); deebisiTimer();
         loadCloudStateOnce().then(function() { agarsiisi(); });
@@ -475,6 +497,7 @@
         else lockError.textContent = "Password dogoggoraa! Yaalii hafe: " + (3 - failedAttempts);
       }
     }
+
     async function changePassword() {
       var role = addaBaasiUser(lockUser.value) || addaBaasiUser(prompt("User galchi (Eng. Chala ykn Eng. Humnesa):"));
       if (!role) return;
@@ -499,11 +522,8 @@
     function exportToExcel() {
       if (!list.length) return alert("Daataan hin jiru!");
       var csv = ["Lakk,Guyyaa,Raawwii,Gabatee,Qarshii,Maqaa Torbee,Kan Galmeesse"];
-      list.forEach(function(it, i) {
-        csv.push((i + 1) + ',"' + it.guyyaa + '","' + it.raawwii + '","' + it.gabatee + '",' + it.qarshii + ',"' + it.torbee + '","' + it.recordedBy + '"');
-      });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv.join("\n")], { type: "text/csv;charset=utf-8;" }));
+      list.forEach(function(it, i) { csv.push((i + 1) + ',"' + it.guyyaa + '","' + it.raawwii + '","' + it.gabatee + '",' + it.qarshii + ',"' + it.torbee + '","' + it.recordedBy + '"'); });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv.join("\n")], { type: "text/csv;charset=utf-8;" }));
       a.download = "CA_System_Gabaasa.csv"; a.click();
     }
 
@@ -537,6 +557,7 @@
     ["mousemove", "keydown", "touchstart"].forEach(function(ev) { document.addEventListener(ev, deebisiTimer); });
 
     (async function() {
+      document.getElementById("guyyaa").value = argadhuGuyyaaItoophiyaaHarraa();
       await loadCloudStateOnce();
       var saved = sessionStorage.getItem("amboo_role");
       if (saved === "superadmin" || saved === "hojjetaa") {
